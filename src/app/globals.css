@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f4;
+  --surface: #ffffff;
+  --surface-muted: #f2efe8;
+  --foreground: #1a1d1b;
+  --muted: #4f544e;
+  --primary: #16422f;
+  --primary-hover: #0f3022;
+  --primary-soft: #e8f0ec;
+  --earth: #8c4a27;
+  --earth-soft: #f6ece6;
+  --border: #ded8cc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-earth: var(--earth);
+  --color-earth-soft: var(--earth-soft);
+  --color-border: var(--border);
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-kannada), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-kannada), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+/* Editorial civic display headings */
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* High-visibility keyboard focus ring for accessibility */
+:focus-visible {
+  outline: 3px solid #16422f;
+  outline-offset: 2px;
+}
+
+/* Native <dialog> mobile navigation drawer */
+dialog.mobile-nav-dialog {
+  margin: 0;
+  margin-left: auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(86vw, 22rem);
+  max-width: 100vw;
+  border: 0;
+  border-left: 1px solid #ded8cc;
+  padding: 0;
+  background: #faf8f4;
+  color: #1a1d1b;
+  box-shadow: -8px 0 24px rgba(26, 29, 27, 0.14);
+}
+
+dialog.mobile-nav-dialog::backdrop {
+  background: rgba(26, 29, 27, 0.45);
+}

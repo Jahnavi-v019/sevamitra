@@ -1,0 +1,1008 @@
+{
+  "common": {
+    "appName": "Seva Mitra",
+    "appTagline": "Street Vendor Digital Registry & Support Portal",
+    "pageTitle": "Seva Mitra | Street Vendor Digital Registry & Support Portal",
+    "shortTagline": "Local service directory and registration support for street vendors",
+    "languageLabel": "Language",
+    "english": "English",
+    "kannada": "ಕನ್ನಡ",
+    "loading": "Loading...",
+    "search": "Search",
+    "clear": "Clear",
+    "save": "Save",
+    "saving": "Saving...",
+    "savedSuccess": "Saved successfully.",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "optional": "Optional",
+    "required": "Required",
+    "viewProfile": "View Profile",
+    "learnMore": "Learn more",
+    "callNow": "Call",
+    "whatsapp": "WhatsApp",
+    "downloadPng": "Download QR (PNG)",
+    "openExternal": "Opens official external website",
+    "verifiedBadge": "SevaMitra Verified",
+    "verifiedNote": "Platform profile verification only — not government approval.",
+    "status": {
+      "pending": "Pending Review",
+      "approved": "SevaMitra Verified",
+      "rejected": "Needs Attention",
+      "available": "Available",
+      "busy": "Busy",
+      "offline": "Offline"
+    },
+    "disclaimerBanner": "Public support and local vendor directory. Seva Mitra is not a government portal and does not issue official licenses.",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "primaryLabel": "Primary navigation",
+    "home": "Home",
+    "findVendors": "Find Vendors",
+    "registrationGuide": "Registration Guide",
+    "governmentLinks": "Official Links",
+    "documentChecklist": "Checklist",
+    "learningCentre": "Learning Centre",
+    "vendorAuth": "Login / Vendor Registration",
+    "vendorLogin": "Vendor Login",
+    "vendorRegister": "Vendor Sign Up",
+    "vendorDashboard": "Vendor Dashboard",
+    "logout": "Log out",
+    "adminLogin": "Admin Login",
+    "adminPortal": "Admin Portal",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "aboutHeading": "About Seva Mitra",
+    "aboutText": "A civic-focused digital directory helping neighbourhood repair workers and street vendors gain local visibility, maintain transparent rate cards, and understand official registration steps.",
+    "quickLinksHeading": "Directory & Guides",
+    "vendorLinksHeading": "Vendor Services",
+    "disclaimerHeading": "Platform Notice",
+    "disclaimerText": "Seva Mitra explains official registration procedures, provides document checklists, and links to official government portals. A SevaMitra Verified badge confirms platform document review only and is not government approval.",
+    "copyright": "Seva Mitra — Street Vendor Digital Registry & Support Portal."
+  },
+  "categories": {
+    "cobbler": "Cobbler",
+    "plumber": "Plumber",
+    "carpenter": "Carpenter",
+    "electrician": "Electrician",
+    "tailor": "Tailor",
+    "bicycleRepair": "Bicycle Repair",
+    "other": "Other Local Services",
+    "cobblerDesc": "Footwear repair, stitching, sole replacement, and polishing",
+    "plumberDesc": "Tap repair, pipe leaks, bathroom fittings, and drainage",
+    "carpenterDesc": "Door hinges, furniture repair, locks, and woodwork",
+    "electricianDesc": "Switches, fan fitting, wiring checks, and small appliances",
+    "tailorDesc": "Alterations, zip replacement, blouse & uniform stitching",
+    "bicycleRepairDesc": "Puncture repair, brake tuning, chain and wheel servicing",
+    "otherDesc": "Umbrella repair, knife sharpening, gas stove & lock services"
+  },
+  "home": {
+    "eyebrow": "Neighbourhood Service Directory & Vendor Support",
+    "heroTitle": "Reliable local repair workers and street vendors, easy to reach in your area.",
+    "heroSubtitle": "Seva Mitra connects nearby residents with cobblers, plumbers, carpenters, electricians, tailors, and bicycle mechanics—with direct Call and WhatsApp contact, and no mandatory customer login.",
+    "heroImageAlt": "A local bicycle mechanic repairing a wheel at his street-side stand in an Indian neighbourhood",
+    "heroImageCaption": "Supporting skilled neighbourhood workers with clear visibility and direct local contact.",
+    "heroPanelEyebrow": "Civic Directory Highlights",
+    "heroPanelTitle": "Direct neighbourhood access, built for trust",
+    "heroPanelItems": [
+      {
+        "title": "Direct Resident Search",
+        "body": "Browse approved cobblers, plumbers, carpenters, electricians, tailors, and cycle mechanics without signing in."
+      },
+      {
+        "title": "Rate Cards & Individual QR",
+        "body": "View transparent fixed or starting rates, working hours, and printable QR profile links."
+      },
+      {
+        "title": "Official Scheme Preparation",
+        "body": "Access bilingual registration guides, document checklists, and verified .gov.in portal links."
+      }
+    ],
+    "ctaFindVendors": "Explore Local Services",
+    "ctaVendorRegister": "Vendor Registration Info",
+    "ctaGuide": "Read Registration Guide",
+    "searchFormLabel": "Search local service providers",
+    "searchCategoryLabel": "Service Category",
+    "searchAllCategories": "All local trades",
+    "searchLocationLabel": "Location / Locality",
+    "searchLocationPlaceholder": "e.g., Jayanagar, Malleswaram, Indiranagar",
+    "searchButton": "Search Vendors",
+    "clearFilter": "Show all trades",
+    "filterResultAll": "Showing all 7 local trade categories supported on Seva Mitra.",
+    "filterResultActive": "Filtered by:",
+    "filterLocationNote": "Live verified vendor profiles in this locality will appear here once the directory database is connected in the next phase.",
+    "selectTradeHint": "Select any trade below to pre-fill your search.",
+    "selectedBadge": "Selected",
+    "browseInDirectory": "Browse verified vendors in directory",
+    "categoriesHeading": "Find Local Service Providers",
+    "categoriesSubheading": "Browse the essential everyday trades supported on Seva Mitra. Residents can view profiles and contact providers directly without signing up.",
+    "audienceHeading": "How Seva Mitra Works",
+    "residentTitle": "For Neighbourhood Residents",
+    "residentPoints": [
+      "Search approved local providers by trade and locality with zero account required.",
+      "Review transparent service rate cards and working hours before reaching out.",
+      "Contact workers directly using one-tap Phone Call or WhatsApp links."
+    ],
+    "vendorTitle": "For Street Vendors & Repair Workers",
+    "vendorPoints": [
+      "Create a profile and list your services and starting rates in clear local terms.",
+      "Receive a printable SevaMitra QR code to display at your cart, kiosk, or shop.",
+      "Learn official scheme steps using English and Kannada guides, checklists, PDFs, and videos."
+    ],
+    "vendorSectionEyebrow": "Join the Local Directory",
+    "vendorSectionHeading": "Register as a Service Provider on Seva Mitra",
+    "vendorSectionBody": "Local cobblers, plumbers, carpenters, electricians, tailors, bicycle mechanics, and independent service workers can register their stall or shop to appear in neighbourhood searches.",
+    "vendorChecklistHeading": "What you will need to register",
+    "vendorChecklistItems": [
+      "Your name, business or stall name, trade category, and neighbourhood locality.",
+      "A working phone number and optional WhatsApp number for direct customer calls.",
+      "Your service list with starting prices and working hours.",
+      "A basic identification document for SevaMitra platform review (kept private)."
+    ],
+    "vendorSectionNote": "Vendor registration, login, and profile management open in the next build phase.",
+    "resourcesEyebrow": "Bilingual Guidance & Learning Centre",
+    "resourcesHeading": "Clear information before you visit an official portal",
+    "resourcesBody": "Many local workers miss out on official street-vendor welfare and registration schemes because procedures feel scattered or unclear. Seva Mitra brings together plain-language guides, document checklists, official government website links, and educational PDFs and videos in both English and Kannada.",
+    "resourcesImageAlt": "A local Indian tailor working neatly at a sewing machine inside a neighbourhood workshop",
+    "resourceGuideTitle": "Registration Guide",
+    "resourceGuideDesc": "Step-by-step overview of official street-vendor and small-trade registration workflows.",
+    "resourceLinksTitle": "Official Government Links",
+    "resourceLinksDesc": "Verified direct links to PM SVANidhi, Udyam, e-Shram, and state municipal portals.",
+    "resourceChecklistTitle": "Document Checklist",
+    "resourceChecklistDesc": "Verify Aadhaar, bank passbook, photo, and vending proof before applying.",
+    "resourceLearningTitle": "Learning Centre (EN / ಕನ್ನಡ)",
+    "resourceLearningDesc": "Downloadable PDF handbooks and short explainer videos in English and Kannada.",
+    "verificationHeading": "About the SevaMitra Verified Badge",
+    "verificationBody": "Admins review submitted vendor details and identification documents solely to confirm genuine service profiles on Seva Mitra. Platform verification helps neighbours feel confident reaching out, and is strictly distinct from government registration or municipal licensing."
+  },
+  "auth": {
+    "registerEyebrow": "Vendor Onboarding",
+    "registerTitle": "Register as a Service Provider",
+    "registerSubtitle": "Create your Seva Mitra vendor account to publish your trade, locality, and service details. All new profiles start as pending until reviewed by the Seva Mitra admin.",
+    "loginEyebrow": "Vendor Access",
+    "loginTitle": "Vendor Login",
+    "loginSubtitle": "Sign in with your registered email and password to view your verification status and manage your Seva Mitra profile.",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter the email address you used to register and we will send you a password reset link.",
+    "sendResetLink": "Send Reset Link",
+    "resetSent": "If an account exists for that email, a password reset link has been sent. Please check your inbox.",
+    "resetEyebrow": "Account Recovery",
+    "resetTitle": "Set a New Password",
+    "resetSubtitle": "Choose a strong new password (at least 8 characters) for your Seva Mitra vendor account.",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password (min 8 characters)",
+    "confirmNewPassword": "Confirm New Password",
+    "confirmNewPasswordPlaceholder": "Re-enter new password",
+    "updatePasswordBtn": "Update Password",
+    "updatingPasswordBtn": "Updating password...",
+    "passwordUpdatedSuccess": "Your password has been updated successfully. You can now log in with your new password.",
+    "goToVendorLogin": "Go to Vendor Login",
+    "resetInvalidTitle": "Reset Link Invalid or Expired",
+    "resetInvalidDesc": "This password reset link is invalid, has expired, or was already used. Please request a fresh password reset link using the same browser you use to sign in.",
+    "resetErrorVerifierMissingTitle": "Reset Link Opened in a Different Browser Session",
+    "resetErrorVerifierMissingDesc": "Your security verification cookie (PKCE verifier) was not found. Please request a fresh password reset from this same browser on http://localhost:3000 and open the email link in the same browser without clearing cookies.",
+    "resetErrorOtpExpiredTitle": "Password Reset Link Expired or Already Used",
+    "resetErrorOtpExpiredDesc": "This reset link has expired or was already used (some email apps preview links automatically). Please request a new reset link and open it promptly.",
+    "resetErrorInvalidLinkTitle": "Invalid Password Reset Link",
+    "resetErrorInvalidLinkDesc": "This verification link is incomplete or invalid. Please request a fresh password reset link from Forgot Password.",
+    "requestNewResetLink": "Request New Reset Link",
+    "backToLogin": "Back to Vendor Login",
+    "forgotPasswordLink": "Forgot password?",
+    "noAccountYet": "New to Seva Mitra?",
+    "createVendorAccount": "Register as a Vendor",
+    "alreadyRegistered": "Already have a vendor account?",
+    "signInHere": "Sign in here",
+    "fields": {
+      "fullName": "Vendor Name",
+      "fullNamePlaceholder": "Your full name",
+      "businessName": "Shop / Stall Name (optional)",
+      "businessNamePlaceholder": "Leave blank to use your name, or enter stall name",
+      "phone": "Mobile Number (10 digits)",
+      "phonePlaceholder": "e.g., 9876543210",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password (min 8 characters)",
+      "passwordPlaceholder": "Create a strong password",
+      "loginPasswordPlaceholder": "Enter your password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "locality": "Locality / Neighbourhood",
+      "localityPlaceholder": "e.g., Jayanagar, Malleswaram, Hubballi",
+      "category": "Service Category",
+      "selectCategoryPlaceholder": "Choose your primary trade",
+      "serviceDescription": "Short Description of Your Services",
+      "serviceDescriptionPlaceholder": "Briefly describe the repairs or services you offer and your experience"
+    },
+    "privacyNote": "Privacy notice: Do not enter Aadhaar numbers, PAN numbers, or bank account details here.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submitRegister": "Create Vendor Account",
+    "submittingRegister": "Creating account...",
+    "submitLogin": "Sign In",
+    "submittingLogin": "Signing in...",
+    "confirmEmailSuccess": "Your vendor account has been created! Please check your email inbox and click the confirmation link before logging in.",
+    "createdAndRedirecting": "Account created! Redirecting to your vendor dashboard...",
+    "areYouAdmin": "Seva Mitra administrator?",
+    "adminLoginLink": "Sign in via Admin Portal",
+    "adminLogin": {
+      "eyebrow": "Restricted Administration Access",
+      "title": "Administrator Login",
+      "subtitle": "Sign in with your designated Seva Mitra administrator account to review and verify vendor profiles.",
+      "restrictedNotice": "Administrator accounts are provisioned internally only. Public administrator sign-up is not available.",
+      "submitButton": "Sign In to Admin Portal",
+      "submittingButton": "Verifying admin access...",
+      "vendorDeniedError": "Access denied: This account is registered as a vendor, not a Seva Mitra administrator. Please sign in through Vendor Login.",
+      "notAdminError": "Access denied: Your account does not have Seva Mitra administrator permissions.",
+      "inactiveError": "Access denied: This administrator account is currently inactive.",
+      "areYouVendor": "Looking for your street-vendor dashboard?",
+      "goToVendorLogin": "Go to Vendor Login"
+    }
+  },
+  "vendorDashboard": {
+    "eyebrow": "Vendor Portal",
+    "title": "Vendor Dashboard",
+    "welcome": "Welcome,",
+    "logout": "Log out",
+    "loggingOut": "Logging out...",
+    "statusCardTitle": "Seva Mitra Verification Status",
+    "statusPendingMsg": "Your profile is currently pending review. It will remain hidden from public searches until verified and approved by a Seva Mitra administrator.",
+    "statusApprovedMsg": "Your profile has received the SevaMitra Verified badge and is eligible to appear in public directory searches. Note: This is platform verification only and is not government approval.",
+    "statusRejectedMsg": "Your profile needs updates before it can be approved. Please review the note below, update your details, and save.",
+    "rejectionReasonLabel": "Admin review note:",
+    "profileOverviewTitle": "Your Public Listing Summary",
+    "editProfileTitle": "Edit Vendor Profile",
+    "editProfileSubtitle": "You can update your contact details, locality, working hours, availability, and service description at any time.",
+    "fields": {
+      "ownerName": "Vendor Name",
+      "businessName": "Shop / Stall Name",
+      "category": "Service Category",
+      "phone": "Mobile Number",
+      "whatsappNumber": "WhatsApp Number (optional)",
+      "locality": "Locality / Neighbourhood",
+      "address": "Shop / Stand Landmark Address",
+      "city": "City / Town",
+      "workingHours": "Working Hours",
+      "workingHoursPlaceholder": "e.g., 9:00 AM - 7:30 PM (Mon - Sat)",
+      "availabilityStatus": "Current Availability",
+      "bioEn": "Service Description (English)",
+      "bioKn": "Service Description (Kannada / ಕನ್ನಡ)"
+    },
+    "saveProfile": "Save Profile Changes",
+    "profileSaved": "Your vendor profile changes have been saved.",
+    "noVendorProfileYet": "Your login is active, and you can complete your vendor profile below.",
+    "createProfileButton": "Save Vendor Profile",
+    "qrSlugLabel": "Profile Link Identifier",
+    "tabs": {
+      "profile": "Overview & Profile",
+      "services": "Services & Rate Card",
+      "qrCode": "My QR Code"
+    },
+    "services": {
+      "heading": "Services & Rate Card",
+      "subtitle": "Add the services you provide and their transparent prices. Only approved vendor profiles show their active services publicly.",
+      "categoryContext": "Listed under category:",
+      "addTitle": "Add New Service",
+      "editTitle": "Edit Service",
+      "titleEnLabel": "Service Name (English)",
+      "titleEnPlaceholder": "e.g., Leather Sole Stitching",
+      "titleKnLabel": "Service Name (Kannada - optional)",
+      "titleKnPlaceholder": "e.g., ಚರ್ಮದ ಸೋಲ್ ಹೊಲಿಗೆ",
+      "descriptionLabel": "Short Description (optional)",
+      "descriptionPlaceholder": "Briefly explain what is included",
+      "priceUnitLabel": "Pricing Type",
+      "priceMinLabel": "Price (₹)",
+      "priceMinPlaceholder": "Enter amount",
+      "priceMaxLabel": "Max Price (₹ - optional range)",
+      "priceMaxPlaceholder": "Optional upper price",
+      "activeLabel": "Show this service on public profile",
+      "addButton": "Add Service",
+      "addingButton": "Adding...",
+      "updateButton": "Save Changes",
+      "updatingButton": "Saving...",
+      "cancelEdit": "Cancel",
+      "editAction": "Edit",
+      "deleteAction": "Delete",
+      "deletingAction": "Deleting...",
+      "confirmDelete": "Remove this service from your rate card?",
+      "hiddenBadge": "Hidden",
+      "visibleBadge": "Visible",
+      "emptyTitle": "No services added yet",
+      "emptyDesc": "Add your first service and price using the form above so customers can see your rate card.",
+      "addedSuccess": "Service added to your rate card.",
+      "updatedSuccess": "Service updated.",
+      "deletedSuccess": "Service removed.",
+      "needVendorProfile": "Please save your vendor profile details first before adding services."
+    },
+    "qr": {
+      "heading": "Your Individual Seva Mitra QR Code",
+      "subtitle": "Print or save this QR code for your stall, cart, or shop. Scanning it opens your public Seva Mitra profile directly.",
+      "pendingNotice": "Note: Your profile is currently pending admin approval. Your QR code link is reserved and will open publicly as soon as your profile is approved.",
+      "profileUrlLabel": "Public Profile Link",
+      "copyLink": "Copy Link",
+      "copiedLink": "Link Copied",
+      "downloadQr": "Download QR Card (PNG)",
+      "openProfile": "Preview Public Profile",
+      "deploymentNote": "This QR code automatically uses your website's live address when opened or downloaded on a deployed domain."
+    },
+    "futureModulesNote": "Document checklists, registration guides, and bilingual learning resources are accessible from the homepage."
+  },
+  "admin": {
+    "eyebrow": "Administration",
+    "title": "Seva Mitra Admin Dashboard",
+    "subtitle": "Review registered street vendor profiles, inspect service details, and verify genuine accounts for the SevaMitra Verified platform badge.",
+    "signedInAs": "Signed in as Admin:",
+    "migrationWarning": "Database note: Run supabase/phase4_admin_migration.sql in your Supabase SQL Editor to enable saving separate internal admin notes.",
+    "stats": {
+      "total": "Total Vendors",
+      "pending": "Pending Review",
+      "approved": "Approved Vendors",
+      "rejected": "Rejected"
+    },
+    "tabs": {
+      "all": "All",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "filters": {
+      "searchLabel": "Search vendors",
+      "searchPlaceholder": "Search by vendor name, stall, locality, or phone",
+      "categoryLabel": "Filter by category",
+      "allCategories": "All categories",
+      "clear": "Clear filters"
+    },
+    "table": {
+      "vendorColumn": "Vendor & Stall",
+      "categoryColumn": "Category",
+      "locationColumn": "Locality & Phone",
+      "registeredColumn": "Registered",
+      "statusColumn": "Status",
+      "actionColumn": "Action",
+      "reviewButton": "Review Profile",
+      "emptyAll": "No vendors have registered yet.",
+      "emptyPending": "There are no vendor profiles currently waiting for review.",
+      "emptyApproved": "No approved vendors match your current filters.",
+      "emptyRejected": "No rejected vendor profiles match your current filters."
+    },
+    "modal": {
+      "title": "Vendor Profile Review",
+      "close": "Close",
+      "contactHeading": "Contact & Location",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "whatsappLabel": "WhatsApp",
+      "localityLabel": "Locality",
+      "addressLabel": "Address",
+      "hoursLabel": "Working Hours",
+      "availabilityLabel": "Availability",
+      "descriptionsHeading": "Service Descriptions",
+      "bioEnLabel": "English Description",
+      "bioKnLabel": "Kannada Description",
+      "noDescription": "No description provided.",
+      "servicesHeading": "Listed Services & Rate Card",
+      "noServices": "This vendor has not added individual service items yet.",
+      "verificationHeading": "Platform Verification Decision",
+      "platformNote": "Approving grants the SevaMitra Verified platform badge only. It does not represent government registration or municipal licensing.",
+      "adminNoteLabel": "Internal Admin Verification Note (Admin only)",
+      "adminNotePlaceholder": "Optional internal notes for platform review records (not shown publicly)",
+      "rejectionReasonLabel": "Reason Shown to Vendor (Required if rejecting)",
+      "rejectionReasonPlaceholder": "Explain clearly what the vendor should fix (e.g., unclear locality or missing service details)",
+      "approveButton": "Approve & Grant SevaMitra Verified",
+      "approvingButton": "Approving...",
+      "rejectButton": "Reject Profile",
+      "rejectingButton": "Rejecting...",
+      "approvedSuccess": "Vendor approved and granted the SevaMitra Verified badge.",
+      "rejectedSuccess": "Vendor profile marked as rejected with review feedback."
+    }
+  },
+  "directory": {
+    "eyebrow": "Public Vendor Directory",
+    "title": "Find Local Service Providers",
+    "subtitle": "Browse verified local street vendors and repair experts by service category and locality. No customer account or login is required.",
+    "searchKeywordLabel": "Vendor or Service Keyword",
+    "searchKeywordPlaceholder": "e.g., Raju, tailoring, tap repair",
+    "searchLocalityLabel": "Locality / Neighbourhood",
+    "searchLocalityPlaceholder": "e.g., Jayanagar, Malleswaram",
+    "categoryFilterLabel": "Filter by Service Category",
+    "allCategories": "All Categories",
+    "applySearch": "Search Vendors",
+    "clearFilters": "Clear filters",
+    "resultsCount": "approved service provider(s) found",
+    "noResultsTitle": "No approved vendors matched your search",
+    "noResultsDesc": "Try clearing your locality or category filter, or check back as more local providers complete Seva Mitra verification.",
+    "showAllVendors": "Show all approved vendors",
+    "loadError": "Unable to load the vendor directory right now. Please try again shortly.",
+    "viewProfile": "View Profile",
+    "noBio": "Local neighbourhood service provider.",
+    "workingHoursNotSet": "Hours not specified",
+    "breadcrumbHome": "Home",
+    "breadcrumbVendors": "Find Vendors",
+    "profile": {
+      "ownerLabel": "Service Provider",
+      "localityLabel": "Locality",
+      "addressLabel": "Shop / Stand Address",
+      "hoursLabel": "Working Hours",
+      "phoneLabel": "Phone Number",
+      "availabilityLabel": "Availability",
+      "aboutHeading": "About Services",
+      "noAbout": "This vendor has not added a detailed service description yet.",
+      "servicesHeading": "Services & Rate Card",
+      "noServices": "No individual rate-card items have been listed yet. Contact the vendor directly using Call or WhatsApp for pricing.",
+      "contactHeading": "Direct Contact",
+      "contactSubtext": "Reach this vendor directly by phone or WhatsApp—no customer login required.",
+      "verifiedTitle": "SevaMitra Verified Profile",
+      "verifiedNotice": "This badge indicates that the vendor's Seva Mitra profile has been reviewed by a platform administrator. It is not a government license or municipal approval.",
+      "backToDirectory": "Back to Find Vendors",
+      "qrHeading": "Share Profile QR Code",
+      "qrSubtext": "Scan this QR code with any phone camera to open this vendor's Seva Mitra profile.",
+      "priceUnits": {
+        "fixed": "Fixed price",
+        "starting_from": "Starting from",
+        "per_hour": "Per hour",
+        "per_visit": "Per visit"
+      }
+    }
+  },
+  "guidePage": {
+    "eyebrow": "Official Scheme Awareness",
+    "title": "Government Registration Guide & Official Portals",
+    "subtitle": "Understand how official street vendor registration works, prepare your documents safely without middlemen, and visit verified government websites.",
+    "nonGovTitle": "Important Notice: Seva Mitra is Not a Government Portal",
+    "nonGovBody": "Seva Mitra does NOT accept government registration forms, collect Aadhaar, PAN, or bank numbers, or grant municipal vending licenses. A SevaMitra Verified badge only reflects platform directory verification. Always complete official registrations on official government portals (.gov.in / .nic.in) or authorized citizen centers.",
+    "verifiedLabel": "Verified Official / Statutory Fact",
+    "guidanceLabel": "General Preparation Guidance",
+    "sectionsNavLabel": "Guide sections",
+    "whatMeansTitle": "1. What Street Vendor Registration Means",
+    "whatMeansVerified": "Under the Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014, local municipal authorities and Town Vending Committees (TVCs) conduct vendor surveys and issue Certificates of Vending (CoV) or Letters of Recommendation (LoR). National vendor micro-credit support such as PM SVANidhi is administered by the Ministry of Housing and Urban Affairs (MoHUA).",
+    "whatMeansGuidance": "Formal registration helps local service workers and street vendors establish recognized proof of trade, follow local vending-zone rules, and check eligibility for government welfare and small-credit programs.",
+    "eligibilityTitle": "2. Who May Be Eligible",
+    "eligibilityNote": "Exact eligibility depends on the specific government scheme and your city or town's municipal rules. Always verify final eligibility on the official government portal before applying.",
+    "eligibilityCards": [
+      {
+        "badge": "verified",
+        "title": "PM SVANidhi (Urban Street Vendors)",
+        "body": "As listed on official Government of India guidance (myScheme / MoHUA), urban street vendors operating in cities/towns holding a Certificate of Vending (CoV) or ULB Identity Card, vendors listed in the local survey, or vendors with a Town Vending Committee / ULB Letter of Recommendation (LoR) may be eligible subject to portal criteria."
+      },
+      {
+        "badge": "verified",
+        "title": "e-Shram & Udyam Registration",
+        "body": "Independent unorganised workers may review registration eligibility on the official e-Shram portal, while eligible micro service businesses may review free MSME registration on the official Udyam Registration portal."
+      },
+      {
+        "badge": "guidance",
+        "title": "Local Municipal / Ward Surveys",
+        "body": "If you are a neighbourhood repair worker or street vendor in Karnataka, check with your municipal office, ward office, or Town Vending Committee regarding active local surveys or vendor ID issuance in your jurisdiction."
+      }
+    ],
+    "findProcessTitle": "3. How to Find the Official Registration Process",
+    "findProcessCards": [
+      {
+        "title": "Urban Local Body / Municipal Ward Office",
+        "body": "Ask the Town Vending Committee (TVC) or revenue/welfare desk at your local municipality (such as city corporation or town municipal council) about local vendor surveys, Certificates of Vending (CoV), or Letters of Recommendation (LoR)."
+      },
+      {
+        "title": "Official State Citizen Portals (Karnataka)",
+        "body": "Residents in Karnataka can explore citizen services via the official Seva Sindhu portal or seek assisted filing at official Karnataka One / Grama One / Bangalore One centers."
+      },
+      {
+        "title": "Verified National Government Portals",
+        "body": "Review scheme conditions, guidelines, and approved application steps directly on myScheme (PM SVANidhi), JanSamarth, Udyam Registration, or e-Shram websites before paying any fee or visiting a lender."
+      }
+    ],
+    "stepsTitle": "4. Simple Step-by-Step Guide",
+    "stepsSubtitle": "Follow these practical preparation steps before applying on an official government portal:",
+    "steps": [
+      {
+        "title": "Check your local municipal survey status",
+        "body": "Confirm whether your name appears in the local municipal vendor survey or whether you need a Letter of Recommendation (LoR) from your Urban Local Body or Town Vending Committee."
+      },
+      {
+        "title": "Read verified scheme rules first",
+        "body": "Open the official myScheme PM SVANidhi page or the relevant .gov.in portal below to confirm current dates, loan tiers, or registration requirements."
+      },
+      {
+        "title": "Prepare your original documents safely",
+        "body": "Use the preparation checklist below so your ID proof, active mobile number, vending proof, and bank passbook are ready in hand before you start."
+      },
+      {
+        "title": "Apply only on an official portal or citizen center",
+        "body": "Complete the registration directly on an official .gov.in / .nic.in website or an authorized Karnataka One / Municipal desk. Never share OTPs, UPI PINs, or pay unauthorized middlemen."
+      },
+      {
+        "title": "Save your official acknowledgement number",
+        "body": "Write down or photograph your official application receipt / reference ID so you can check application status directly on the official government portal later."
+      }
+    ],
+    "checklistTitle": "5. Document Preparation Checklist",
+    "checklistSubtitle": "Tick items locally in your browser to track what you have gathered. Seva Mitra does NOT collect, upload, or store Aadhaar, PAN, or bank numbers.",
+    "checklistPrivacyNote": "Privacy First: Your checklist ticks stay strictly on this screen and are never sent to any server. Keep Aadhaar, PAN, and bank documents for official government portals only.",
+    "checklistReset": "Reset checklist",
+    "checklistPrepared": "prepared",
+    "checklistItems": [
+      {
+        "id": "mobile",
+        "badge": "verified",
+        "title": "Active Mobile Number (Aadhaar-linked for online OTP)",
+        "detail": "Official portals typically use SMS OTP for login and application verification."
+      },
+      {
+        "id": "identity",
+        "badge": "verified",
+        "title": "Government-Issued Identity & Address Proof",
+        "detail": "Commonly Aadhaar Card, Voter ID, or Driving Licence (exact options depend on the official form)."
+      },
+      {
+        "id": "vendingProof",
+        "badge": "verified",
+        "title": "Proof of Street Vending (where applicable)",
+        "detail": "Certificate of Vending (CoV), ULB Identity Card, local survey slip, or Town Vending Committee Letter of Recommendation (LoR)."
+      },
+      {
+        "id": "bankPassbook",
+        "badge": "verified",
+        "title": "Bank Account Passbook (for credit or subsidy schemes)",
+        "detail": "Needed on official bank/credit portals like PM SVANidhi; do not enter bank details on unofficial sites."
+      },
+      {
+        "id": "photo",
+        "badge": "guidance",
+        "title": "Recent Passport-Size Photographs",
+        "detail": "Helpful if visiting a municipal ward desk, Town Vending Committee, or Karnataka One facilitation counter in person."
+      }
+    ],
+    "officialLinksTitle": "6. Verified Official Government Websites",
+    "officialLinksSubtitle": "Links below open external official Indian and Karnataka government portals in a new tab. Seva Mitra is independent of these portals.",
+    "externalBadge": "External Official Government Website",
+    "visitPortal": "Open Official Website",
+    "links": [
+      {
+        "id": "myscheme-svanidhi",
+        "authority": "Government of India — myScheme (NeGD / MeitY)",
+        "title": "PM SVANidhi Official Scheme Information",
+        "description": "Official overview of PM Street Vendor's AtmaNirbhar Nidhi eligibility, required documents, and official application route.",
+        "urlEn": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
+        "urlKn": "https://www.myscheme.gov.in/schemes/pm-svanidhi"
+      },
+      {
+        "id": "jansamarth",
+        "authority": "Government of India — Ministry of Finance",
+        "title": "JanSamarth National Credit Portal",
+        "description": "Unified government portal linking eligible street-vendor and micro-credit beneficiaries with banks and lenders.",
+        "urlEn": "https://www.jansamarth.in/",
+        "urlKn": "https://www.jansamarth.in/"
+      },
+      {
+        "id": "mohua",
+        "authority": "Government of India — Ministry of Housing & Urban Affairs",
+        "title": "Ministry of Housing & Urban Affairs (MoHUA)",
+        "description": "Nodal central ministry overseeing urban street vending frameworks, DAY-NULM, and PM SVANidhi policies.",
+        "urlEn": "https://www.mohua.gov.in/",
+        "urlKn": "https://www.mohua.gov.in/"
+      },
+      {
+        "id": "sevasindhu",
+        "authority": "Government of Karnataka — Directorate of EDCS",
+        "title": "Seva Sindhu Karnataka Citizen Portal",
+        "description": "Official Government of Karnataka portal for state citizen certificates, welfare schemes, and service tracking.",
+        "urlEn": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+        "urlKn": "https://sevasindhu.karnataka.gov.in/Sevasindhu/Kannada"
+      },
+      {
+        "id": "karnatakaone",
+        "authority": "Government of Karnataka",
+        "title": "Karnataka One Service Centers Portal",
+        "description": "Locate official Government of Karnataka citizen facilitation centers for in-person civic and utility assistance.",
+        "urlEn": "https://www.karnatakaone.gov.in/",
+        "urlKn": "https://www.karnatakaone.gov.in/"
+      },
+      {
+        "id": "bengaluruurban",
+        "authority": "Government of Karnataka — NIC District Portal",
+        "title": "Bengaluru Urban District Official Portal",
+        "description": "Official district administration announcements, municipal directory links, and local civic contacts.",
+        "urlEn": "https://bengaluruurban.nic.in/",
+        "urlKn": "https://bengaluruurban.nic.in/"
+      },
+      {
+        "id": "udyam",
+        "authority": "Government of India — Ministry of MSME",
+        "title": "Udyam Registration Official Portal",
+        "description": "Zero-fee official MSME registration portal for eligible small shops, tailors, carpenters, and local workshops.",
+        "urlEn": "https://udyamregistration.gov.in/",
+        "urlKn": "https://udyamregistration.gov.in/"
+      },
+      {
+        "id": "eshram",
+        "authority": "Government of India — Ministry of Labour & Employment",
+        "title": "e-Shram National Unorganised Workers Portal",
+        "description": "Official national registration portal for unorganised and self-employed workers across India.",
+        "urlEn": "https://eshram.gov.in/",
+        "urlKn": "https://eshram.gov.in/"
+      }
+    ],
+    "nextStepTitle": "Build Your Digital Skills & Printable Guides",
+    "nextStepBody": "Visit the Seva Mitra Learning Centre for bilingual smartphone safety tips, WhatsApp Business advice, QR code setup guides, and printable PDFs.",
+    "openLearningButton": "Open Learning Centre",
+    "downloadGuidePdfButton": "Download Registration Prep PDF"
+  },
+  "learningPage": {
+    "eyebrow": "Bilingual Vendor Education",
+    "title": "Seva Mitra Learning Centre",
+    "subtitle": "Practical, easy-to-follow digital skills in English and Kannada—learn safe smartphone habits, WhatsApp customer communication, QR code sharing, and simple price record-keeping.",
+    "modulesHeading": "Core Digital Skills for Local Vendors",
+    "modulesSubtitle": "Four foundational topics designed for street vendors, mechanics, cobblers, tailors, and repair workers.",
+    "modules": [
+      {
+        "id": "digital-literacy",
+        "tag": "Topic 01 — Digital Literacy & Safety",
+        "title": "Basic Smartphone Literacy & Scam Safety",
+        "summary": "Keep your mobile number active, navigate official portals carefully, and protect your earnings from phone scams.",
+        "tips": [
+          "Keep one active mobile number registered consistently across your vendor profile and official portals.",
+          "Check website addresses carefully: official Indian portals end in .gov.in or .nic.in.",
+          "Never share SMS OTPs, UPI PINs, or remote screen-sharing codes with callers promising instant loans or verification.",
+          "Take clear, well-lit daytime photos of your cart, workbench, or stall so residents recognize you easily."
+        ]
+      },
+      {
+        "id": "whatsapp-business",
+        "tag": "Topic 02 — Customer Communication",
+        "title": "Using WhatsApp Clearly for Work Enquiries",
+        "summary": "Respond to neighbourhood customers professionally and turn quick messages into steady local work.",
+        "tips": [
+          "Set a clear display name (such as your name + trade, e.g., Raju Footwear Repair) and simple working hours in your WhatsApp profile.",
+          "Reply politely with when you are available, your exact landmark/locality, and whether you offer home visits.",
+          "Always state a clear price or starting estimate in writing before beginning major repair work.",
+          "Avoid sending unsolicited broadcast forwards; reply promptly to customers who message from Seva Mitra."
+        ]
+      },
+      {
+        "id": "qr-codes",
+        "tag": "Topic 03 — QR Code Sharing",
+        "title": "How to Use Your Individual Seva Mitra QR Code",
+        "summary": "Let nearby residents scan your printed QR card to view your services, rate card, and direct Call/WhatsApp buttons.",
+        "tips": [
+          "Sign in to your Vendor Dashboard and open the 'My QR Code' tab to download your printable PNG card.",
+          "Print the QR card on sturdy paper or laminate it, and display it neatly on your cart, bag, or shop counter.",
+          "Test scanning your printed QR code using any phone camera to confirm it opens your public Seva Mitra profile.",
+          "Because your QR code uses your live website address and unique slug, re-downloading after deployment keeps it future-ready."
+        ]
+      },
+      {
+        "id": "record-keeping",
+        "tag": "Topic 04 — Simple Rate Records",
+        "title": "Maintaining Simple Service & Price Records",
+        "summary": "Transparent rate cards build customer confidence and help you track daily earnings cleanly.",
+        "tips": [
+          "Write down common services using clear labels such as Fixed price, Starting from, Per hour, or Per visit.",
+          "Keep your Seva Mitra Rate Card updated whenever seasonal material or spare-part costs change.",
+          "Maintain a small pocket notebook or daily log with four columns: Date, Neighbourhood/Customer, Service, and Amount Received.",
+          "Separate money spent on spare parts or materials from your net daily labour income."
+        ]
+      }
+    ],
+    "pdfsHeading": "Helpful Educational PDFs (English & ಕನ್ನಡ)",
+    "pdfsSubtitle": "Free bilingual PDF handbooks designed for easy viewing on a mobile phone or printing at a local shop.",
+    "openPdf": "View / Download PDF",
+    "pdfList": [
+      {
+        "id": "pdf-registration",
+        "title": "Official Street Vendor Registration Preparation Guide",
+        "language": "English & ಕನ್ನಡ",
+        "description": "Explains the difference between Seva Mitra profile verification and official municipal/TVC registration, plus step-by-step preparation and verified portal URLs.",
+        "url": "/guides/official-registration-steps-en-kn.pdf"
+      },
+      {
+        "id": "pdf-checklist",
+        "title": "Document Preparation Checklist for Vendors",
+        "language": "English & ಕನ್ನಡ",
+        "description": "Quick bilingual reference table of identity, vending-proof, photo, and passbook documents with scam-safety reminders.",
+        "url": "/guides/vendor-document-checklist-en-kn.pdf"
+      },
+      {
+        "id": "pdf-digital",
+        "title": "Smartphone, WhatsApp Business & QR Code Guide",
+        "language": "English & ಕನ್ನಡ",
+        "description": "Practical guidance for WhatsApp customer replies, printing and placing your Seva Mitra QR card, and avoiding OTP fraud.",
+        "url": "/guides/digital-literacy-whatsapp-qr-en-kn.pdf"
+      },
+      {
+        "id": "pdf-records",
+        "title": "Printable Service Rate Card & Daily Record Sheet",
+        "language": "English & ಕನ್ನಡ",
+        "description": "Blank printable bilingual tables to plan your service rate card and track daily work and earnings offline.",
+        "url": "/guides/rate-card-recordkeeping-en-kn.pdf"
+      }
+    ],
+    "videosHeading": "Verified Official Video Channels & Help Guides",
+    "videosSubtitle": "Official public channels and product help portals for trustworthy video tutorials. All links open external websites.",
+    "openExternalResource": "Open Official Resource",
+    "externalLabel": "Official External Channel / Help Portal",
+    "videoList": [
+      {
+        "id": "vid-pmsvanidhi",
+        "source": "MoHUA / PM SVANidhi Official YouTube",
+        "title": "PM SVANidhi Official Explainer & Awareness Videos",
+        "description": "Official video announcements and beneficiary guidance published by the PM SVANidhi scheme team.",
+        "url": "https://www.youtube.com/@pmsvanidhi"
+      },
+      {
+        "id": "vid-digitalindia",
+        "source": "Digital India (MeitY) Official YouTube",
+        "title": "Digital India Citizen & Digital Literacy Tutorials",
+        "description": "Official tutorials on using Indian digital public portals, online services, and safe digital habits.",
+        "url": "https://www.youtube.com/@DigitalIndiaofficial"
+      },
+      {
+        "id": "vid-mygov",
+        "source": "MyGov India Official YouTube",
+        "title": "MyGov India Citizen Scheme & Vendor Awareness",
+        "description": "Official government awareness clips explaining public schemes and street-vendor support stories.",
+        "url": "https://www.youtube.com/@MyGovIndia"
+      },
+      {
+        "id": "vid-whatsapp",
+        "source": "WhatsApp Official Help Centre & Channel",
+        "title": "WhatsApp & WhatsApp Business Setup Help",
+        "description": "Official step-by-step articles and tutorials on setting up profiles, messaging customers, and account security.",
+        "url": "https://faq.whatsapp.com/"
+      }
+    ],
+    "dbResourcesHeading": "Additional Platform Learning Resources",
+    "dbResourcesSubtitle": "Uploaded PDFs and tutorials managed by Seva Mitra administrators.",
+    "typePdf": "PDF Guide",
+    "typeVideo": "Video",
+    "langEn": "English",
+    "langKn": "ಕನ್ನಡ",
+    "langBoth": "English & ಕನ್ನಡ",
+    "guideCtaTitle": "Ready to Prepare for Official Government Registration?",
+    "guideCtaBody": "Read the step-by-step Government Registration Guide, review the interactive document checklist, and access verified official .gov.in portals.",
+    "openGuideButton": "Go to Registration Guide"
+  },
+  "chatbot": {
+    "buttonLabel": "SevaMitra Help",
+    "buttonAriaLabel": "Open SevaMitra Smart Assistant",
+    "title": "SevaMitra Smart Assistant",
+    "subtitle": "Free Bilingual Rule-Based Helper",
+    "privacyBanner": "Rule-based guidance only. Never share Aadhaar numbers, passwords, OTPs, or bank details here.",
+    "closeAriaLabel": "Minimize assistant",
+    "resetAriaLabel": "Show main topics",
+    "resetButton": "Main Topics",
+    "inputLabel": "Ask a question",
+    "inputPlaceholder": "Type a question (e.g., find plumber, QR code, PM SVANidhi)...",
+    "sendButton": "Send",
+    "emptyInputError": "Please enter a question or choose one of the suggested topics below.",
+    "tooLongError": "Please keep your question under 300 characters.",
+    "suggestedHeading": "Suggested questions",
+    "backToTopics": "Return to main topics",
+    "externalBadge": "Official External Link",
+    "quickSuggestions": [
+      { "intentId": "find_plumber", "label": "Find a nearby plumber" },
+      { "intentId": "customer_contact", "label": "How to contact a vendor" },
+      { "intentId": "vendor_register", "label": "How to register as a vendor" },
+      { "intentId": "vendor_services", "label": "Add services & rate cards" },
+      { "intentId": "vendor_qr", "label": "Get my vendor QR code" },
+      { "intentId": "gov_registration", "label": "Street vendor registration & CoV" },
+      { "intentId": "gov_svanidhi", "label": "PM SVANidhi & official links" },
+      { "intentId": "website_learning", "label": "Learning Centre (PDFs & WhatsApp)" }
+    ],
+    "mainTopics": [
+      { "intentId": "customer_find", "label": "Customer: Find Local Vendors" },
+      { "intentId": "vendor_register", "label": "Vendor: Registration & Dashboard" },
+      { "intentId": "gov_registration", "label": "Government Guide & Official Portals" },
+      { "intentId": "website_learning", "label": "Learning Centre & Website Help" }
+    ],
+    "intents": {
+      "welcome": {
+        "answer": "Hello! I am the SevaMitra Smart Assistant. I can help customers find nearby approved repair workers, help vendors manage profiles, rate cards, and QR codes, or point you to verified official government registration information.",
+        "links": [
+          { "label": "Find Vendors", "href": "/vendors", "external": false },
+          { "label": "Registration Guide", "href": "/registration-guide", "external": false },
+          { "label": "Learning Centre", "href": "/learning", "external": false }
+        ]
+      },
+      "customer_find": {
+        "answer": "You can search approved neighbourhood service providers by category (cobbler, plumber, carpenter, electrician, tailor, bicycle repair, and more) and locality without creating any customer account.",
+        "links": [
+          { "label": "Open Vendor Directory", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_plumber": {
+        "answer": "To find a nearby plumber for tap repairs, pipe leaks, or fittings, open the Vendor Directory filtered for Plumbers and type your locality (for example, Jayanagar or Malleswaram). No customer login is required.",
+        "links": [
+          { "label": "Browse Approved Plumbers", "href": "/vendors?category=plumber", "external": false },
+          { "label": "All Categories", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_cobbler": {
+        "answer": "You can browse approved cobblers for footwear repair, stitching, sole replacement, and polishing in the Vendor Directory and filter by your neighbourhood.",
+        "links": [
+          { "label": "Browse Approved Cobblers", "href": "/vendors?category=cobbler", "external": false },
+          { "label": "All Categories", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_electrician": {
+        "answer": "To search for local electricians for switches, fans, wiring checks, or small appliances, open the Electrician filter in the Vendor Directory and enter your area name.",
+        "links": [
+          { "label": "Browse Approved Electricians", "href": "/vendors?category=electrician", "external": false },
+          { "label": "All Categories", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_carpenter": {
+        "answer": "Open the Carpenter category in the Vendor Directory to find verified carpenters for door hinges, locks, and furniture repair near your locality.",
+        "links": [
+          { "label": "Browse Approved Carpenters", "href": "/vendors?category=carpenter", "external": false },
+          { "label": "All Categories", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_tailor": {
+        "answer": "Browse approved tailors in your neighbourhood for alterations, zip replacements, blouse stitching, and uniform repairs directly in the Vendor Directory.",
+        "links": [
+          { "label": "Browse Approved Tailors", "href": "/vendors?category=tailor", "external": false },
+          { "label": "All Categories", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_bicycle": {
+        "answer": "For puncture repair, brake tuning, or chain servicing, check approved Bicycle Repair workers filtered by your locality.",
+        "links": [
+          { "label": "Browse Bicycle Repair", "href": "/vendors?category=bicycle-repair", "external": false },
+          { "label": "All Categories", "href": "/vendors", "external": false }
+        ]
+      },
+      "find_other": {
+        "answer": "Explore Other Local Services for umbrella repair, knife sharpening, gas stove work, and lock services across localities.",
+        "links": [
+          { "label": "Browse Other Local Services", "href": "/vendors?category=other", "external": false }
+        ]
+      },
+      "customer_contact": {
+        "answer": "Open any approved vendor card in the Vendor Directory and click 'View Profile'. You will see their phone number, working hours, service rate card, and direct one-tap Call and WhatsApp buttons—no customer login needed.",
+        "links": [
+          { "label": "Go to Vendor Directory", "href": "/vendors", "external": false }
+        ]
+      },
+      "vendor_register": {
+        "answer": "Vendors can create an account on the Vendor Sign Up page using their name, 10-digit mobile number, email, password, locality, trade category, and a short service description. After confirming your email, your profile starts as Pending Review until an administrator approves it.",
+        "links": [
+          { "label": "Vendor Sign Up", "href": "/register", "external": false },
+          { "label": "Vendor Login", "href": "/login", "external": false }
+        ]
+      },
+      "vendor_login": {
+        "answer": "Registered vendors sign in on the Vendor Login page using their email and password. If you forgot your password, use Forgot Password. (Platform administrators use the separate Admin Login page.)",
+        "links": [
+          { "label": "Vendor Login", "href": "/login", "external": false },
+          { "label": "Forgot Password", "href": "/forgot-password", "external": false },
+          { "label": "Admin Login", "href": "/admin/login", "external": false }
+        ]
+      },
+      "vendor_profile": {
+        "answer": "Sign in to your Vendor Dashboard and open the 'Overview & Profile' tab to update your stall name, phone/WhatsApp number, locality, landmark address, working hours, availability status, and English/Kannada descriptions.",
+        "links": [
+          { "label": "Open Vendor Dashboard", "href": "/vendor/dashboard", "external": false }
+        ]
+      },
+      "vendor_services": {
+        "answer": "In your Vendor Dashboard, select the 'Services & Rate Card' tab. You can add, edit, or delete services and enter your own explicit price (Fixed price, Starting from, Per hour, or Per visit, plus optional max range). Seva Mitra never invents prices.",
+        "links": [
+          { "label": "Manage Services in Dashboard", "href": "/vendor/dashboard", "external": false }
+        ]
+      },
+      "vendor_qr": {
+        "answer": "Sign in to your Vendor Dashboard and open the 'My QR Code' tab to view and download a printable PNG QR card linked directly to your public Seva Mitra profile. Customers can also view and scan your QR card from your public profile sidebar.",
+        "links": [
+          { "label": "Open My QR Code (Dashboard)", "href": "/vendor/dashboard", "external": false }
+        ]
+      },
+      "vendor_status": {
+        "answer": "'Pending Review' means your vendor profile is waiting for a Seva Mitra administrator check and stays hidden from public search until approved. 'SevaMitra Verified' means a platform administrator verified your profile on Seva Mitra—this is platform verification only, not government registration or a municipal license.",
+        "links": [
+          { "label": "Vendor Dashboard", "href": "/vendor/dashboard", "external": false },
+          { "label": "Registration Guide", "href": "/registration-guide", "external": false }
+        ]
+      },
+      "gov_registration": {
+        "answer": "Important: Seva Mitra is NOT a government portal and does not issue registration certificates or approve government schemes. Under the Street Vendors Act, 2014, local municipalities and Town Vending Committees (TVCs) survey urban street vendors and issue Certificates of Vending (CoV) or Letters of Recommendation (LoR). Always apply only on official .gov.in portals or local municipal / Karnataka One centers.",
+        "links": [
+          { "label": "Open Registration Guide", "href": "/registration-guide", "external": false },
+          { "label": "Official Government Links", "href": "/registration-guide#official-links", "external": false }
+        ]
+      },
+      "gov_svanidhi": {
+        "answer": "PM SVANidhi is a central scheme under the Ministry of Housing and Urban Affairs (MoHUA) for eligible urban street vendors (such as those with a ULB Certificate of Vending / ID card, survey listing, or Town Vending Committee Letter of Recommendation). Check current eligibility and submit applications only on official government portals—not on Seva Mitra.",
+        "links": [
+          { "label": "PM SVANidhi on myScheme (Official)", "href": "https://www.myscheme.gov.in/schemes/pm-svanidhi", "external": true },
+          { "label": "JanSamarth Portal (Official)", "href": "https://www.jansamarth.in/", "external": true },
+          { "label": "Seva Mitra Official Links", "href": "/registration-guide#official-links", "external": false }
+        ]
+      },
+      "gov_udyam_eshram": {
+        "answer": "Eligible unorganised workers can check registration details on the official e-Shram portal, and eligible small/micro service businesses can check free registration on the official Udyam Registration portal. In Karnataka, citizen services are also listed on Seva Sindhu and Karnataka One.",
+        "links": [
+          { "label": "e-Shram Official Portal", "href": "https://eshram.gov.in/", "external": true },
+          { "label": "Udyam Registration Official Portal", "href": "https://udyamregistration.gov.in/", "external": true },
+          { "label": "Seva Sindhu Karnataka (Official)", "href": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English", "external": true }
+        ]
+      },
+      "gov_documents": {
+        "answer": "Official portals commonly ask for an active mobile number, government identity/address proof, proof of street vending (CoV, ULB ID, survey slip, or LoR where applicable), photos, and a bank passbook for credit schemes. For your safety, never enter Aadhaar, PAN, OTPs, or bank numbers inside Seva Mitra or this chat—use our browser-only Document Preparation Checklist instead.",
+        "links": [
+          { "label": "Interactive Document Checklist", "href": "/registration-guide#document-checklist", "external": false },
+          { "label": "Download Checklist PDF (EN/ಕನ್ನಡ)", "href": "/guides/vendor-document-checklist-en-kn.pdf", "external": false }
+        ]
+      },
+      "website_learning": {
+        "answer": "The Seva Mitra Learning Centre is open without login and provides English and Kannada guidance on safe smartphone habits, WhatsApp customer communication, printing and using QR codes, keeping simple price/work records, downloadable bilingual PDFs, and verified official video channels.",
+        "links": [
+          { "label": "Open Learning Centre", "href": "/learning", "external": false },
+          { "label": "Registration Prep PDF", "href": "/guides/official-registration-steps-en-kn.pdf", "external": false }
+        ]
+      },
+      "website_overview": {
+        "answer": "Here are the main sections of Seva Mitra: Find Vendors (public directory), Registration Guide (official steps, interactive checklist, and .gov.in links), Learning Centre (digital literacy PDFs & videos), Vendor Dashboard (profile, rate cards & QR code), and dedicated Vendor/Admin login pages.",
+        "links": [
+          { "label": "Find Vendors", "href": "/vendors", "external": false },
+          { "label": "Registration Guide", "href": "/registration-guide", "external": false },
+          { "label": "Learning Centre", "href": "/learning", "external": false },
+          { "label": "Vendor Login", "href": "/login", "external": false }
+        ]
+      },
+      "privacy_safety": {
+        "answer": "Security notice: Do NOT type Aadhaar numbers, PAN numbers, passwords, SMS OTPs, or bank/UPI details into this chat or unofficial websites. Seva Mitra never collects Aadhaar, PAN, or bank details. To reset a forgotten Seva Mitra password, use the official Forgot Password page.",
+        "links": [
+          { "label": "Forgot Password", "href": "/forgot-password", "external": false },
+          { "label": "Safe Document Checklist", "href": "/registration-guide#document-checklist", "external": false }
+        ]
+      },
+      "fallback": {
+        "answer": "I could not match that exact question safely, and I never guess or invent answers. Please choose one of the main topics below or try keywords like 'find plumber', 'contact vendor', 'register', 'rate card', 'QR code', 'PM SVANidhi', 'e-Shram', or 'Learning Centre'.",
+        "links": [
+          { "label": "Find Vendors", "href": "/vendors", "external": false },
+          { "label": "Registration Guide", "href": "/registration-guide", "external": false },
+          { "label": "Learning Centre", "href": "/learning", "external": false }
+        ]
+      }
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "heading": "Page not found",
+    "description": "The page you requested could not be found or is not available yet. Return to the Seva Mitra homepage to explore local services and guides.",
+    "backHome": "Back to Homepage"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "requiredField": "This field is required.",
+    "invalidName": "Please enter at least 2 characters.",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPhone": "Please enter a valid 10-digit mobile number.",
+    "invalidLocality": "Please enter your locality or neighbourhood (min 2 characters).",
+    "selectCategory": "Please select a service category.",
+    "passwordTooShort": "Password must be at least 8 characters long.",
+    "passwordsDoNotMatch": "Passwords do not match.",
+    "samePassword": "Your new password must be different from your previous password.",
+    "invalidVendorId": "Invalid vendor profile identifier.",
+    "invalidDecision": "Invalid verification action.",
+    "rejectionReasonRequired": "Please enter a clear reason for rejecting this vendor profile.",
+    "noteTooLong": "Notes must be 500 characters or fewer.",
+    "invalidServiceTitle": "Service name must be between 2 and 100 characters.",
+    "invalidPrice": "Please enter a valid price (₹0 or greater).",
+    "invalidPriceRange": "Maximum price cannot be lower than the minimum price.",
+    "invalidPriceUnit": "Please choose a valid pricing type.",
+    "descriptionTooLong": "Description must be under 500 characters.",
+    "invalidCredentials": "Incorrect email or password. If you recently reset or forgot your password, use Forgot password below.",
+    "emailNotConfirmed": "Please confirm your email address from your inbox before logging in.",
+    "accountDisabled": "This account is currently disabled. Please contact a Seva Mitra administrator.",
+    "authCallbackFailed": "Your verification link has expired or could not be verified. Please sign in or request a new link.",
+    "emailAlreadyRegistered": "An account with this email already exists. Please log in instead.",
+    "rateLimited": "Too many attempts right now. Please wait a minute and try again.",
+    "unauthorized": "You must be signed in to open this page.",
+    "forbidden": "You do not have permission to perform this action.",
+    "notFound": "The requested record was not found.",
+    "uploadTooLarge": "The selected file is too large. Please choose a smaller file.",
+    "invalidFileType": "Unsupported file type. Please upload JPG, PNG, or PDF."
+  }
+}
