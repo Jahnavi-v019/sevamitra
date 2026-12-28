@@ -82,6 +82,7 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const previewUrlsRef = useRef<Set<string>>(new Set());
+  const statusBannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const urls = previewUrlsRef.current;
@@ -90,6 +91,73 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
       urls.clear();
     };
   }, []);
+
+  const validationFields: Array<{
+    key: keyof VendorRegisterInput;
+    scrollId: string;
+    focusId: string;
+    label: string;
+  }> = [
+    {
+      key: "fullName",
+      scrollId: "reg-fullname",
+      focusId: "reg-fullname",
+      label: t.auth.fields.fullName,
+    },
+    {
+      key: "phone",
+      scrollId: "reg-phone",
+      focusId: "reg-phone",
+      label: t.auth.fields.phone,
+    },
+    {
+      key: "email",
+      scrollId: "reg-email",
+      focusId: "reg-email",
+      label: t.auth.fields.email,
+    },
+    {
+      key: "categoryId",
+      scrollId: "reg-category",
+      focusId: "reg-category",
+      label: t.auth.fields.category,
+    },
+    {
+      key: "locality",
+      scrollId: "reg-locality",
+      focusId: "reg-locality",
+      label: t.auth.fields.locality,
+    },
+    {
+      key: "password",
+      scrollId: "reg-password",
+      focusId: "reg-password",
+      label: t.auth.fields.password,
+    },
+    {
+      key: "confirmPassword",
+      scrollId: "reg-confirm-password",
+      focusId: "reg-confirm-password",
+      label: t.auth.fields.confirmPassword,
+    },
+    {
+      key: "serviceDescription",
+      scrollId: "reg-description",
+      focusId: "reg-description",
+      label: t.auth.fields.serviceDescription,
+    },
+  ];
+
+  const scrollAndFocusField = (scrollId: string, focusId: string) => {
+    requestAnimationFrame(() => {
+      const scrollTarget = document.getElementById(scrollId);
+      scrollTarget?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const focusTarget = document.getElementById(focusId);
+      if (focusTarget && typeof focusTarget.focus === "function") {
+        focusTarget.focus({ preventScroll: true });
+      }
+    });
+  };
 
   const updateField = <K extends keyof VendorRegisterInput>(
     field: K,
@@ -222,6 +290,7 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
     setServerError(null);
     setSuccessMessage(null);
     setUploadProgressText(null);
+    setProofError(null);
 
     const validationErrors = validateVendorRegistration(form);
     let hasProofMissing = false;
@@ -233,9 +302,18 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
 
     if (Object.keys(validationErrors).length > 0 || hasProofMissing) {
       setFieldErrors(validationErrors);
+      const firstInvalidField = validationFields.find(
+        (item) => validationErrors[item.key]
+      );
+      if (firstInvalidField) {
+        scrollAndFocusField(firstInvalidField.scrollId, firstInvalidField.focusId);
+      } else if (hasProofMissing) {
+        scrollAndFocusField("reg-proof-section", "reg-proof-input");
+      }
       return;
     }
 
+    setFieldErrors({});
     setIsSubmitting(true);
 
     try {
@@ -422,10 +500,22 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
           createdAt: Date.now(),
         });
         setSuccessMessage(t.auth.fields.confirmEmailWithPendingUploads);
+        requestAnimationFrame(() => {
+          statusBannerRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        });
         return;
       }
 
       setSuccessMessage(t.auth.confirmEmailSuccess);
+      requestAnimationFrame(() => {
+        statusBannerRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      });
     } catch {
       setServerError(t.errors.generic);
     } finally {
@@ -433,6 +523,27 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
       setIsSubmitting(false);
     }
   };
+
+  const validationSummaryItems = [
+    ...validationFields
+      .filter((item) => fieldErrors[item.key])
+      .map((item) => ({
+        scrollId: item.scrollId,
+        focusId: item.focusId,
+        label: item.label,
+        message: t.errors[fieldErrors[item.key]!],
+      })),
+    ...(proofError
+      ? [
+          {
+            scrollId: "reg-proof-section",
+            focusId: "reg-proof-input",
+            label: t.auth.fields.verificationDocLabel,
+            message: proofError,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
@@ -830,7 +941,10 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
           </div>
 
           {/* Required Verification Document Upload (Private Admin-Only Bucket) */}
-          <div className="sm:col-span-2 rounded-md border border-[#DED8CC] bg-[#FAF8F4] p-4">
+          <div
+            id="reg-proof-section"
+            className="sm:col-span-2 rounded-md border border-[#DED8CC] bg-[#FAF8F4] p-4"
+          >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="max-w-md">
                 <span className="block text-sm font-semibold text-[#1A1D1B]">
@@ -841,7 +955,10 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
                   {t.auth.fields.verificationDocHint}
                 </p>
               </div>
-              <label className="inline-flex shrink-0 items-center gap-2 rounded-md border border-[#8C4A27] bg-[#FBF4EF] px-3.5 py-2 text-xs font-bold text-[#703619] hover:bg-[#f4e5dc] cursor-pointer">
+              <label
+                htmlFor="reg-proof-input"
+                className="inline-flex shrink-0 items-center gap-2 rounded-md border border-[#8C4A27] bg-[#FBF4EF] px-3.5 py-2 text-xs font-bold text-[#703619] hover:bg-[#f4e5dc] focus-within:outline-3 focus-within:outline-[#16422F] focus-within:outline-offset-2 cursor-pointer"
+              >
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {proofDoc
@@ -849,6 +966,7 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
                     : t.auth.fields.selectVerificationDoc}
                 </span>
                 <input
+                  id="reg-proof-input"
                   type="file"
                   accept="image/jpeg,image/png,application/pdf"
                   onChange={handleSelectProofDoc}
@@ -905,6 +1023,71 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
         <p className="mt-5 rounded-md border border-[#DED8CC] bg-[#F2EFE8] px-3.5 py-2.5 text-xs font-medium text-[#4F544E]">
           {t.auth.privacyNote}
         </p>
+
+        {/* Validation Error Summary, Signup Errors, Upload Progress & Confirmation Messages near Submit Button */}
+        <div ref={statusBannerRef} className="mt-5 space-y-3">
+          {validationSummaryItems.length > 0 && (
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="rounded-md border border-[#B91C1C]/40 bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
+            >
+              <ul className="space-y-1.5">
+                {validationSummaryItems.map((item) => (
+                  <li key={item.scrollId}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        scrollAndFocusField(item.scrollId, item.focusId)
+                      }
+                      className="text-left hover:underline cursor-pointer"
+                    >
+                      <span className="font-bold">{item.label}:</span>{" "}
+                      <span>{item.message}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {serverError && (
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="rounded-md border border-[#B91C1C]/40 bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#991B1B]"
+            >
+              {serverError}
+            </div>
+          )}
+
+          {uploadProgressText && (
+            <div
+              role="status"
+              className="rounded-md border border-[#16422F]/30 bg-[#F2EFE8] px-4 py-3 text-sm font-semibold text-[#16422F]"
+            >
+              {uploadProgressText}
+            </div>
+          )}
+
+          {successMessage && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-md border border-[#16422F] bg-[#E8F0EC] px-4 py-3.5 text-sm font-semibold text-[#16422F]"
+            >
+              <p>{successMessage}</p>
+              <p className="mt-2">
+                <Link
+                  href="/login"
+                  className="inline-block font-bold text-[#16422F] underline"
+                >
+                  {t.auth.signInHere}
+                </Link>
+              </p>
+            </div>
+          )}
+        </div>
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <button

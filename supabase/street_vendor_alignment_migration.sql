@@ -1,20 +1,21 @@
 -- ============================================================================
 -- Seva Mitra — Street Vendor Registry & Category Alignment Migration
--- Safe, Additive & Idempotent (preserves all existing users, vendors & 14 categories)
--- Run in Supabase Dashboard -> SQL Editor when convenient.
+-- Safe, Additive, Transactional & Idempotent
+-- Preserves all existing users, vendors, products, services & 14 categories.
+-- Run in Supabase Dashboard -> SQL Editor when ready.
 -- ============================================================================
 
+begin;
+
+-- ----------------------------------------------------------------------------
 -- 1. Add explicit listing group to categories ('street_vendor' vs 'service_provider')
+-- ----------------------------------------------------------------------------
 alter table public.categories
-  add column if not exists category_group text not null default 'service_provider'
-  check (category_group in ('street_vendor', 'service_provider'));
+  add column if not exists category_group text;
 
--- 2. Add explicit vendor_type to vendors ('street_vendor' vs 'service_provider')
-alter table public.vendors
-  add column if not exists vendor_type text not null default 'street_vendor'
-  check (vendor_type in ('street_vendor', 'service_provider'));
-
--- Backfill existing service-provider categories accurately
+-- Classify the 5 street-vendor categories explicitly; fill remaining unmigrated
+-- categories (including 'other' and custom categories) as 'service_provider'
+-- without overwriting any existing category_group value on reruns.
 update public.categories
 set category_group = 'street_vendor'
 where slug in (
@@ -23,30 +24,87 @@ where slug in (
   'flowers-puja',
   'street-garments-goods',
   'home-decor-handicrafts'
-);
+)
+  and (category_group is null or category_group <> 'street_vendor');
 
--- Backfill existing vendors whose primary category is a repair/trade service
+update public.categories
+set category_group = 'service_provider'
+where category_group is null;
+
+alter table public.categories
+  alter column category_group set default 'service_provider',
+  alter column category_group set not null;
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'categories_category_group_check'
+      and conrelid = 'public.categories'::regclass
+  ) then
+    alter table public.categories
+      add constraint categories_category_group_check
+      check (category_group in ('street_vendor', 'service_provider'));
+  end if;
+end $$;
+
+-- ----------------------------------------------------------------------------
+-- 2. Add explicit vendor_type to vendors ('street_vendor' vs 'service_provider')
+--    Added nullable first so ONLY unmigrated rows (vendor_type is null) are
+--    backfilled; reruns never overwrite vendor choices made after migration.
+-- ----------------------------------------------------------------------------
+alter table public.vendors
+  add column if not exists vendor_type text;
+
+-- Backfill unmigrated vendors safely:
+--   1) Prefer real catalog signal (products only -> street_vendor; services only -> service_provider)
+--   2) Otherwise use primary category's category_group (covers 'other' and custom categories)
+--   3) Safe default fallback -> 'street_vendor'
 update public.vendors v
 set vendor_type = case
+  when exists (select 1 from public.products p where p.vendor_id = v.id)
+   and not exists (select 1 from public.services s where s.vendor_id = v.id)
+    then 'street_vendor'
+  when exists (select 1 from public.services s where s.vendor_id = v.id)
+   and not exists (select 1 from public.products p where p.vendor_id = v.id)
+    then 'service_provider'
   when exists (
     select 1 from public.categories c
     where c.id = v.category_id and c.category_group = 'street_vendor'
   ) then 'street_vendor'
   when exists (
     select 1 from public.categories c
-    where c.id = v.category_id and c.slug in (
-      'plumber', 'electrician', 'cobbler', 'tailor', 'carpenter',
-      'bicycle-repair', 'home-appliance-repair', 'cleaning-services',
-      'laundry-ironing', 'mobile-electronics', 'printing-stationery',
-      'gardening-plant-care'
-    )
+    where c.id = v.category_id and c.category_group = 'service_provider'
   ) then 'service_provider'
-  else v.vendor_type
-end;
+  else 'street_vendor'
+end
+where v.vendor_type is null;
 
--- 3. Refresh public_vendors safe view (appends vendor_type at the end)
-drop view if exists public.public_vendors;
-create view public.public_vendors
+alter table public.vendors
+  alter column vendor_type set default 'street_vendor',
+  alter column vendor_type set not null;
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'vendors_vendor_type_check'
+      and conrelid = 'public.vendors'::regclass
+  ) then
+    alter table public.vendors
+      add constraint vendors_vendor_type_check
+      check (vendor_type in ('street_vendor', 'service_provider'));
+  end if;
+end $$;
+
+-- ----------------------------------------------------------------------------
+-- 3. Refresh public_vendors safe view WITHOUT DROP VIEW
+--    Appends v.vendor_type at the end of the existing 21 columns so views,
+--    dependencies, and grants stay intact, then explicitly ensures SELECT grants.
+-- ----------------------------------------------------------------------------
+create or replace view public.public_vendors
 with (security_invoker = true)
 as
 select
@@ -76,7 +134,12 @@ from public.vendors v
 where v.verification_status = 'approved'
   and v.is_deleted = false;
 
+grant select on public.public_vendors to anon, authenticated;
+
+-- ----------------------------------------------------------------------------
 -- 4. Update handle_new_user() trigger to persist validated vendor_type safely
+--    Preserves all existing schema.sql behavior and syncs vendor_categories.
+-- ----------------------------------------------------------------------------
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -95,6 +158,7 @@ declare
   safe_vendor_type text;
   base_slug text;
   final_slug text;
+  inserted_vendor_id uuid;
 begin
   safe_name := coalesce(nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''), 'Vendor User');
   if char_length(safe_name) < 2 then
@@ -170,7 +234,18 @@ begin
         'pending',
         final_slug
       )
-      on conflict (user_id) do nothing;
+      on conflict (user_id) do nothing
+      returning id into inserted_vendor_id;
+
+      if inserted_vendor_id is not null then
+        begin
+          insert into public.vendor_categories (vendor_id, category_id)
+          values (inserted_vendor_id, parsed_category_id)
+          on conflict (vendor_id, category_id) do nothing;
+        exception when undefined_table then
+          null;
+        end;
+      end if;
     end if;
   end if;
 
@@ -178,7 +253,9 @@ begin
 end;
 $$;
 
+-- ----------------------------------------------------------------------------
 -- 5. Seed core Street Vendor categories cleanly without modifying the 14 existing categories
+-- ----------------------------------------------------------------------------
 insert into public.categories (
   slug, name_en, name_kn, description_en, description_kn,
   icon_name, category_group, subcategories, search_keywords, sort_order, is_active
@@ -247,3 +324,5 @@ on conflict (slug) do update set
   search_keywords = excluded.search_keywords,
   sort_order = excluded.sort_order,
   is_active = excluded.is_active;
+
+commit;

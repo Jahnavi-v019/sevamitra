@@ -17,7 +17,7 @@ export type AdminGuardResult =
 
 /**
  * Returns explicitly allowlisted Admin emails from server-only AUTHORIZED_ADMIN_EMAIL.
- * Never exposed to client code. Empty array means database role ('admin') + is_active alone gates access.
+ * Never exposed to client code. Empty allowlist denies all admin access (fail closed).
  */
 export function getAuthorizedAdminEmails(): string[] {
   const raw = process.env.AUTHORIZED_ADMIN_EMAIL ?? "";
@@ -35,7 +35,7 @@ export function isEmailAuthorizedForAdmin(
 
   const allowlist = getAuthorizedAdminEmails();
   if (allowlist.length === 0) {
-    return true;
+    return false;
   }
   return allowlist.includes(cleanEmail);
 }

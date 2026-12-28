@@ -46,11 +46,12 @@
   "nav": {
     "primaryLabel": "Primary navigation",
     "home": "Home",
-    "findVendors": "Vendor & Service Directory",
+    "findVendors": "Find Street Vendors",
     "registrationGuide": "Registration Guide",
     "governmentLinks": "Official Links",
     "documentChecklist": "Checklist",
     "learningCentre": "Learning Centre",
+    "localServices": "Local Services",
     "vendorAuth": "Login / Vendor Registration",
     "vendorLogin": "Vendor Login",
     "vendorRegister": "Vendor Sign Up",
@@ -63,11 +64,11 @@
   },
   "footer": {
     "aboutHeading": "About Seva Mitra",
-    "aboutText": "A civic-focused digital directory helping neighbourhood repair workers and street vendors gain local visibility, maintain transparent rate cards, and understand official registration steps.",
-    "quickLinksHeading": "Directory & Guides",
-    "vendorLinksHeading": "Vendor Services",
-    "disclaimerHeading": "Platform Notice",
-    "disclaimerText": "Seva Mitra explains official registration procedures, provides document checklists, and links to official government portals. A SevaMitra Verified badge confirms platform document review only and is not government approval.",
+    "aboutText": "Seva Mitra is a digital registry and public-support portal helping street vendors build online visibility and access official municipal registration information.",
+    "quickLinksHeading": "Navigation",
+    "vendorLinksHeading": "Portals",
+    "disclaimerHeading": "Independent Platform Notice",
+    "disclaimerText": "Seva Mitra is not a government portal and does not issue municipal licences or official registrations. Platform verification confirms profile review only.",
     "copyright": "Seva Mitra — Street Vendor Digital Registry & Support Portal."
   },
   "categories": {
@@ -87,86 +88,65 @@
     "otherDesc": "Umbrella repair, knife sharpening, gas stove & lock services"
   },
   "home": {
-    "eyebrow": "Street Vendor Digital Registry & Support Portal",
-    "heroTitle": "Digital visibility and municipal registration guidance for street vendors and local workers.",
-    "heroSubtitle": "Seva Mitra helps street vendors create an online digital profile, showcase products and prices, share a personal QR code, and access municipal registration guides—alongside an additional directory of neighbourhood repair and service providers.",
-    "heroImageAlt": "A local bicycle mechanic repairing a wheel at his street-side stand in an Indian neighbourhood",
-    "heroImageCaption": "Independent street-vendor support platform — built for clear customer visibility and official portal guidance.",
-    "heroPanelEyebrow": "Portal Objectives",
-    "heroPanelTitle": "Built primarily for street vendor visibility and registration support",
-    "heroPanelItems": [
+    "eyebrow": "Street Vendor Digital Registry and Support Portal",
+    "heroTitle": "Street Vendor Digital Registry and Support Portal",
+    "heroSubtitle": "Seva Mitra helps street vendors establish a digital presence, improve customer visibility and access information about municipal registration and government support schemes.",
+    "ctaFindStreetVendors": "Find Street Vendors",
+    "ctaRegisterVendor": "Register as a Vendor",
+    "ctaGuide": "Registration Guide",
+    "mainServicesHeading": "Main Services",
+    "mainServices": [
       {
-        "title": "Digital Street Vendor Profiles & Product Catalogues",
-        "body": "Street vendors list their stall location, shop photos, products with prices, direct phone/WhatsApp links, and printable QR codes."
+        "title": "Vendor Digital Registry",
+        "description": "Create a digital profile and showcase products, prices and business information."
       },
       {
-        "title": "Municipal Registration & Scheme Guidance",
-        "body": "Access bilingual registration steps, document checklists, and verified .gov.in portal links (PM SVANidhi, Udyam, e-Shram, CoV)."
+        "title": "Municipal Registration Support",
+        "description": "Understand registration procedures, required documents and relevant government schemes."
       },
       {
-        "title": "Local Service Provider Directory (Additional Module)",
-        "body": "Residents can also discover approved cobblers, plumbers, carpenters, electricians, tailors, and mechanics—with zero login required."
+        "title": "Customer Discovery",
+        "description": "Help customers discover nearby street vendors, browse their offerings and contact them directly."
       }
     ],
-    "ctaFindVendors": "Open Vendor & Service Directory",
-    "ctaStreetVendors": "Browse Street Vendors",
-    "ctaServiceProviders": "Local Service Providers",
-    "ctaVendorRegister": "Vendor Registration Info",
-    "ctaGuide": "Municipal Registration Guide",
-    "searchFormLabel": "Search Vendors, Products & Services",
-    "searchPlaceholder": "Search a vendor, product, trade, or neighbourhood (e.g., vegetables, tea, mixer repair, Jayanagar)...",
-    "searchCategoryLabel": "Service Category",
-    "searchAllCategories": "All local trades",
-    "searchLocationLabel": "Location / Locality",
-    "searchLocationPlaceholder": "e.g., Jayanagar, Malleswaram, Indiranagar",
-    "searchButton": "Search Directory",
-    "clearFilter": "Show all trades",
-    "filterResultAll": "Showing all 7 local trade categories supported on Seva Mitra.",
-    "filterResultActive": "Filtered by:",
-    "filterLocationNote": "Live verified vendor profiles in this locality will appear here once the directory database is connected in the next phase.",
-    "selectTradeHint": "Select any trade below to pre-fill your search.",
-    "selectedBadge": "Selected",
-    "browseInDirectory": "Browse verified vendors in directory",
-    "categoriesHeading": "Find Local Service Providers",
-    "categoriesSubheading": "Browse the essential everyday trades supported on Seva Mitra. Residents can view profiles and contact providers directly without signing up.",
-    "audienceHeading": "How Seva Mitra Works",
-    "residentTitle": "For Neighbourhood Residents",
-    "residentPoints": [
-      "Search approved local providers by trade and locality with zero account required.",
-      "Review transparent service rate cards and working hours before reaching out.",
-      "Contact workers directly using one-tap Phone Call or WhatsApp links."
+    "vendorSearchEyebrow": "Street Vendor Directory",
+    "vendorSearchHeading": "Find Street Vendors",
+    "vendorSearchSubtitle": "Search approved street vendors by stall name, product, category or locality without creating an account.",
+    "searchKeywordLabel": "Vendor, Product or Category",
+    "searchPlaceholder": "Search vegetables, flowers, tea, food stall or vendor name...",
+    "searchCategoryLabel": "Category",
+    "searchAllCategories": "All street vendor categories",
+    "searchLocationLabel": "Location or Locality",
+    "useCurrentLocation": "Use My Current Location",
+    "searchLocationPlaceholder": "e.g., Jayanagar, Malleswaram, Shivajinagar",
+    "browseStreetVendorsBtn": "Browse Street Vendors",
+    "regSupportEyebrow": "Municipal & Scheme Guidance",
+    "regSupportHeading": "Registration and Government Support",
+    "regSupportBody": "Access clear, step-by-step guidance on municipal street-vendor registration, prepare common documents ahead of applying, and open verified official government portals directly.",
+    "regSupportDisclaimer": "Seva Mitra is an independent support platform and does not issue government licences or official registrations.",
+    "regSupportButton": "Open Registration Guide",
+    "regSupportPoints": [
+      {
+        "title": "Registration Information",
+        "body": "Overview of Street Vendors Act registration, Town Vending Committee surveys and Certificate of Vending (CoV)."
+      },
+      {
+        "title": "Required Document Checklist",
+        "body": "Prepare identity proof, bank passbook, passport-size photo and proof of vending activity before applying."
+      },
+      {
+        "title": "Government Scheme Information",
+        "body": "Learn about relevant central schemes including PM SVANidhi, Udyam Registration and e-Shram."
+      },
+      {
+        "title": "Official Application Portal Links",
+        "body": "Direct links to verified government portals so vendors complete applications only on official websites."
+      }
     ],
-    "vendorTitle": "For Street Vendors & Repair Workers",
-    "vendorPoints": [
-      "Create a profile and list your services and starting rates in clear local terms.",
-      "Receive a printable SevaMitra QR code to display at your cart, kiosk, or shop.",
-      "Learn official scheme steps using English and Kannada guides, checklists, PDFs, and videos."
-    ],
-    "vendorSectionEyebrow": "Join the Local Directory",
-    "vendorSectionHeading": "Register as a Service Provider on Seva Mitra",
-    "vendorSectionBody": "Local cobblers, plumbers, carpenters, electricians, tailors, bicycle mechanics, and independent service workers can register their stall or shop to appear in neighbourhood searches.",
-    "vendorChecklistHeading": "What you will need to register",
-    "vendorChecklistItems": [
-      "Your name, business or stall name, trade category, and neighbourhood locality.",
-      "A working phone number and optional WhatsApp number for direct customer calls.",
-      "Your service list with starting prices and working hours.",
-      "A basic identification document for SevaMitra platform review (kept private)."
-    ],
-    "vendorSectionNote": "Vendor registration, login, and profile management open in the next build phase.",
-    "resourcesEyebrow": "Bilingual Guidance & Learning Centre",
-    "resourcesHeading": "Clear information before you visit an official portal",
-    "resourcesBody": "Many local workers miss out on official street-vendor welfare and registration schemes because procedures feel scattered or unclear. Seva Mitra brings together plain-language guides, document checklists, official government website links, and educational PDFs and videos in both English and Kannada.",
-    "resourcesImageAlt": "A local Indian tailor working neatly at a sewing machine inside a neighbourhood workshop",
-    "resourceGuideTitle": "Registration Guide",
-    "resourceGuideDesc": "Step-by-step overview of official street-vendor and small-trade registration workflows.",
-    "resourceLinksTitle": "Official Government Links",
-    "resourceLinksDesc": "Verified direct links to PM SVANidhi, Udyam, e-Shram, and state municipal portals.",
-    "resourceChecklistTitle": "Document Checklist",
-    "resourceChecklistDesc": "Verify Aadhaar, bank passbook, photo, and vending proof before applying.",
-    "resourceLearningTitle": "Learning Centre (EN / ಕನ್ನಡ)",
-    "resourceLearningDesc": "Downloadable PDF handbooks and short explainer videos in English and Kannada.",
-    "verificationHeading": "About the SevaMitra Verified Badge",
-    "verificationBody": "Admins review submitted vendor details and identification documents solely to confirm genuine service profiles on Seva Mitra. Platform verification helps neighbours feel confident reaching out, and is strictly distinct from government registration or municipal licensing."
+    "localServicesEyebrow": "Additional Directory",
+    "localServicesHeading": "Discover Local Service Providers",
+    "localServicesBody": "Find nearby neighbourhood professionals such as plumbers, electricians, carpenters, tailors and other local service providers.",
+    "localServicesButton": "Explore Local Services"
   },
   "auth": {
     "registerEyebrow": "Vendor Onboarding",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
@@ -11,18 +11,31 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SevaMitraLogo } from "./SevaMitraLogo";
 
 interface NavItem {
-  key: "home" | "findVendors" | "registrationGuide" | "learningCentre";
+  key:
+    | "home"
+    | "findVendors"
+    | "registrationGuide"
+    | "learningCentre"
+    | "localServices";
   href: string;
+  secondary?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { key: "home", href: "/" },
-  { key: "findVendors", href: "/vendors" },
+  { key: "findVendors", href: "/vendors?type=street_vendor" },
   { key: "registrationGuide", href: "/registration-guide" },
   { key: "learningCentre", href: "/learning" },
+  { key: "localServices", href: "/vendors?type=service_provider", secondary: true },
 ];
 
-function NavbarContent({ pathname }: { pathname: string }) {
+function NavbarContent({
+  pathname,
+  searchType,
+}: {
+  pathname: string;
+  searchType: string;
+}) {
   const router = useRouter();
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -122,22 +135,34 @@ function NavbarContent({ pathname }: { pathname: string }) {
         {/* Desktop Navigation */}
         <nav
           aria-label={t.nav.primaryLabel}
-          className="hidden lg:flex items-center justify-center gap-1 xl:gap-2"
+          className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5"
         >
           {NAV_ITEMS.map((item) => {
             const isCurrent =
-              item.href === "/"
+              item.key === "home"
                 ? pathname === "/"
-                : pathname.startsWith(item.href);
+                : item.key === "findVendors"
+                  ? pathname.startsWith("/vendors") &&
+                    searchType !== "service_provider"
+                  : item.key === "localServices"
+                    ? pathname.startsWith("/vendors") &&
+                      searchType === "service_provider"
+                    : pathname.startsWith(item.href);
+
             return (
               <Link
                 key={item.key}
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`rounded-md px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap transition-colors ${isCurrent
-                  ? "border-b-2 border-[#16422F] font-semibold text-[#16422F]"
-                  : "text-[#4F544E] hover:bg-[#F2EFE8] hover:text-[#1A1D1B]"
-                  }`}
+                className={`rounded-md px-2 xl:px-2.5 py-2 whitespace-nowrap transition-colors ${
+                  item.secondary ? "text-xs" : "text-[13px] xl:text-sm"
+                } ${
+                  isCurrent
+                    ? "border-b-2 border-[#16422F] font-semibold text-[#16422F]"
+                    : item.secondary
+                      ? "font-medium text-[#6B7069] hover:bg-[#F2EFE8] hover:text-[#1A1D1B]"
+                      : "font-medium text-[#4F544E] hover:bg-[#F2EFE8] hover:text-[#1A1D1B]"
+                }`}
               >
                 {t.nav[item.key]}
               </Link>
@@ -146,10 +171,10 @@ function NavbarContent({ pathname }: { pathname: string }) {
         </nav>
 
         {/* Right Controls: Language Switcher + Vendor Auth/Dashboard + Mobile Drawer */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
 
-          <div className="hidden xl:flex items-center gap-2 border-l border-[#DED8CC] pl-3">
+          <div className="hidden lg:flex items-center gap-1.5 border-l border-[#DED8CC] pl-2.5">
             {isSignedIn ? (
               <>
                 <Link
@@ -261,9 +286,15 @@ function NavbarContent({ pathname }: { pathname: string }) {
             <ul className="mt-5 divide-y divide-[#DED8CC] border-y border-[#DED8CC]">
               {NAV_ITEMS.map((item) => {
                 const isCurrent =
-                  item.href === "/"
+                  item.key === "home"
                     ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                    : item.key === "findVendors"
+                      ? pathname.startsWith("/vendors") &&
+                        searchType !== "service_provider"
+                      : item.key === "localServices"
+                        ? pathname.startsWith("/vendors") &&
+                          searchType === "service_provider"
+                        : pathname.startsWith(item.href);
                 return (
                   <li key={item.key}>
                     <Link
@@ -344,12 +375,14 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
 function NavbarWithPathname() {
   const pathname = usePathname() ?? "";
-  return <NavbarContent pathname={pathname} />;
+  const searchParams = useSearchParams();
+  const searchType = searchParams.get("type") ?? "";
+  return <NavbarContent pathname={pathname} searchType={searchType} />;
 }
 
 export function Navbar() {
   return (
-    <Suspense fallback={<NavbarContent pathname="" />}>
+    <Suspense fallback={<NavbarContent pathname="" searchType="" />}>
       <NavbarWithPathname />
     </Suspense>
   );
