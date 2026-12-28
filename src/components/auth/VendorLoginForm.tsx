@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
-import { createClient } from "@/lib/supabase/client";
 import { isValidEmail } from "@/lib/validators/vendorAuth";
 
 export function VendorLoginForm() {
@@ -19,6 +18,7 @@ export function VendorLoginForm() {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [isAdminPortalNotice, setIsAdminPortalNotice] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const urlError = searchParams.get("error");
@@ -36,6 +36,7 @@ export function VendorLoginForm() {
     setEmailError(null);
     setPasswordError(null);
     setServerError(null);
+    setIsAdminPortalNotice(false);
 
     let hasError = false;
     if (!email.trim()) {
@@ -55,64 +56,49 @@ export function VendorLoginForm() {
 
     setIsSubmitting(true);
     try {
-      const supabase = createClient();
-      const { data: authData, error } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
+      const response = await fetch("/api/auth/vendor-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
       });
 
-      if (error) {
-        const msg = error.message.toLowerCase();
-        if (msg.includes("email not confirmed")) {
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        errorCode?: string;
+      } | null;
+
+      if (!response.ok || !payload?.ok) {
+        const code = payload?.errorCode;
+        if (code === "emailNotConfirmed") {
           setServerError(t.errors.emailNotConfirmed);
-        } else if (msg.includes("invalid login credentials")) {
+        } else if (code === "invalidCredentials") {
           setServerError(t.errors.invalidCredentials);
-        } else if (msg.includes("banned")) {
+        } else if (code === "accountDisabled") {
           setServerError(t.errors.accountDisabled);
-        } else if (msg.includes("rate limit") || error.status === 429) {
+        } else if (code === "rateLimited") {
           setServerError(t.errors.rateLimited);
+        } else if (code === "useAdminPortal") {
+          setIsAdminPortalNotice(true);
+          setServerError(t.auth.useAdminPortalError);
         } else {
-          setServerError(`${t.errors.generic} (${error.message})`);
+          setServerError(t.errors.generic);
         }
-        return;
-      }
-
-      let isAdmin = false;
-      let isActive = true;
-
-      if (authData.user) {
-        const { data: profile } = await supabase
-          .from("users")
-          .select("role, is_active")
-          .eq("id", authData.user.id)
-          .maybeSingle();
-
-        if (profile) {
-          isAdmin = profile.role === "admin";
-          isActive = profile.is_active;
-        }
-      }
-
-      if (!isActive) {
-        await supabase.auth.signOut();
-        setServerError(t.errors.accountDisabled);
         return;
       }
 
       const redirectTo = searchParams.get("redirectTo");
-      let safeTarget =
-        redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
+      const safeTarget =
+        redirectTo &&
+        redirectTo.startsWith("/") &&
+        !redirectTo.startsWith("//") &&
+        !redirectTo.startsWith("/admin")
           ? redirectTo
-          : "";
+          : "/vendor/dashboard";
 
-      if (!safeTarget) {
-        safeTarget = isAdmin ? "/admin" : "/vendor/dashboard";
-      } else if (safeTarget === "/vendor/dashboard" && isAdmin) {
-        safeTarget = "/admin";
-      } else if (safeTarget.startsWith("/admin") && !isAdmin) {
-        safeTarget = "/vendor/dashboard";
-      }
-
+      window.dispatchEvent(new Event("sevamitra-auth-change"));
       router.push(safeTarget);
       router.refresh();
     } catch {
@@ -146,7 +132,17 @@ export function VendorLoginForm() {
             role="alert"
             className="mb-5 rounded-md border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#991B1B]"
           >
-            {serverError || callbackErrorMessage}
+            <p>{serverError || callbackErrorMessage}</p>
+            {isAdminPortalNotice && (
+              <p className="mt-2">
+                <Link
+                  href="/admin/login"
+                  className="font-bold text-[#16422F] underline"
+                >
+                  {t.auth.adminLoginLink}
+                </Link>
+              </p>
+            )}
           </div>
         )}
 
@@ -247,16 +243,6 @@ export function VendorLoginForm() {
             className="font-semibold text-[#16422F] hover:underline"
           >
             {t.auth.createVendorAccount}
-          </Link>
-        </p>
-
-        <p className="mt-2.5 text-center text-xs text-[#4F544E]">
-          {t.auth.areYouAdmin}{" "}
-          <Link
-            href="/admin/login"
-            className="font-semibold text-[#8C4A27] hover:underline"
-          >
-            {t.auth.adminLoginLink}
           </Link>
         </p>
       </form>

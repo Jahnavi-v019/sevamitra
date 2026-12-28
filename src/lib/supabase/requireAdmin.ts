@@ -16,7 +16,33 @@ export type AdminGuardResult =
     };
 
 /**
+ * Returns explicitly allowlisted Admin emails from server-only AUTHORIZED_ADMIN_EMAIL.
+ * Never exposed to client code. Empty array means database role ('admin') + is_active alone gates access.
+ */
+export function getAuthorizedAdminEmails(): string[] {
+  const raw = process.env.AUTHORIZED_ADMIN_EMAIL ?? "";
+  return raw
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter((entry) => entry.length > 0 && entry.includes("@"));
+}
+
+export function isEmailAuthorizedForAdmin(
+  email: string | null | undefined
+): boolean {
+  const cleanEmail = (email ?? "").trim().toLowerCase();
+  if (!cleanEmail) return false;
+
+  const allowlist = getAuthorizedAdminEmails();
+  if (allowlist.length === 0) {
+    return true;
+  }
+  return allowlist.includes(cleanEmail);
+}
+
+/**
  * Verifies on the server that the caller is an active authenticated administrator.
+ * Checks Supabase Auth JWT, public.users role + is_active, and optional AUTHORIZED_ADMIN_EMAIL allowlist.
  * Uses the user's Supabase session client (never bypasses RLS with service_role).
  */
 export async function requireAdmin(): Promise<AdminGuardResult> {
@@ -30,6 +56,11 @@ export async function requireAdmin(): Promise<AdminGuardResult> {
     return { ok: false, status: 401, errorCode: "unauthorized" };
   }
 
+  const verifiedEmail = (user.email ?? "").trim().toLowerCase();
+  if (!verifiedEmail || !isEmailAuthorizedForAdmin(verifiedEmail)) {
+    return { ok: false, status: 403, errorCode: "forbidden" };
+  }
+
   const { data: userProfile, error: profileError } = await supabase
     .from("users")
     .select("id, email, full_name, role, is_active")
@@ -40,7 +71,8 @@ export async function requireAdmin(): Promise<AdminGuardResult> {
     profileError ||
     !userProfile ||
     userProfile.role !== "admin" ||
-    !userProfile.is_active
+    !userProfile.is_active ||
+    userProfile.email.trim().toLowerCase() !== verifiedEmail
   ) {
     return { ok: false, status: 403, errorCode: "forbidden" };
   }

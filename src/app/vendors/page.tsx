@@ -7,6 +7,7 @@ interface VendorsPageProps {
     category?: string;
     locality?: string;
     q?: string;
+    type?: string;
   }>;
 }
 
@@ -15,6 +16,11 @@ async function VendorsDirectoryLoader({ searchParams }: VendorsPageProps) {
   const categorySlug = (params.category ?? "").trim().toLowerCase();
   const locality = (params.locality ?? "").trim();
   const query = (params.q ?? "").trim();
+  const rawType = (params.type ?? "").trim().toLowerCase();
+  const initialVendorType =
+    rawType === "street_vendor" || rawType === "service_provider"
+      ? rawType
+      : "all";
 
   const data = await fetchPublicDirectoryData({
     categorySlug,
@@ -24,12 +30,13 @@ async function VendorsDirectoryLoader({ searchParams }: VendorsPageProps) {
 
   return (
     <VendorDirectoryView
-      key={`${categorySlug}|${locality}|${query}`}
+      key={`${categorySlug}|${locality}|${query}|${initialVendorType}`}
       categories={data.categories}
       vendors={data.vendors}
       initialCategorySlug={categorySlug}
       initialLocality={locality}
       initialQuery={query}
+      initialVendorType={initialVendorType}
       loadError={data.error}
     />
   );

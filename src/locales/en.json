@@ -31,7 +31,14 @@
       "rejected": "Needs Attention",
       "available": "Available",
       "busy": "Busy",
-      "offline": "Offline"
+      "offline": "Currently unavailable",
+      "unavailable": "Currently unavailable",
+      "home_visits": "Home visits available",
+      "shop_only": "Shop visits only"
+    },
+    "vendorTypes": {
+      "street_vendor": "Street Vendor",
+      "service_provider": "Local Service Provider"
     },
     "disclaimerBanner": "Public support and local vendor directory. Seva Mitra is not a government portal and does not issue official licenses.",
     "skipToContent": "Skip to main content"
@@ -39,7 +46,7 @@
   "nav": {
     "primaryLabel": "Primary navigation",
     "home": "Home",
-    "findVendors": "Find Vendors",
+    "findVendors": "Vendor & Service Directory",
     "registrationGuide": "Registration Guide",
     "governmentLinks": "Official Links",
     "documentChecklist": "Checklist",
@@ -80,36 +87,39 @@
     "otherDesc": "Umbrella repair, knife sharpening, gas stove & lock services"
   },
   "home": {
-    "eyebrow": "Neighbourhood Service Directory & Vendor Support",
-    "heroTitle": "Reliable local repair workers and street vendors, easy to reach in your area.",
-    "heroSubtitle": "Seva Mitra connects nearby residents with cobblers, plumbers, carpenters, electricians, tailors, and bicycle mechanics—with direct Call and WhatsApp contact, and no mandatory customer login.",
+    "eyebrow": "Street Vendor Digital Registry & Support Portal",
+    "heroTitle": "Digital visibility and municipal registration guidance for street vendors and local workers.",
+    "heroSubtitle": "Seva Mitra helps street vendors create an online digital profile, showcase products and prices, share a personal QR code, and access municipal registration guides—alongside an additional directory of neighbourhood repair and service providers.",
     "heroImageAlt": "A local bicycle mechanic repairing a wheel at his street-side stand in an Indian neighbourhood",
-    "heroImageCaption": "Supporting skilled neighbourhood workers with clear visibility and direct local contact.",
-    "heroPanelEyebrow": "Civic Directory Highlights",
-    "heroPanelTitle": "Direct neighbourhood access, built for trust",
+    "heroImageCaption": "Independent street-vendor support platform — built for clear customer visibility and official portal guidance.",
+    "heroPanelEyebrow": "Portal Objectives",
+    "heroPanelTitle": "Built primarily for street vendor visibility and registration support",
     "heroPanelItems": [
       {
-        "title": "Direct Resident Search",
-        "body": "Browse approved cobblers, plumbers, carpenters, electricians, tailors, and cycle mechanics without signing in."
+        "title": "Digital Street Vendor Profiles & Product Catalogues",
+        "body": "Street vendors list their stall location, shop photos, products with prices, direct phone/WhatsApp links, and printable QR codes."
       },
       {
-        "title": "Rate Cards & Individual QR",
-        "body": "View transparent fixed or starting rates, working hours, and printable QR profile links."
+        "title": "Municipal Registration & Scheme Guidance",
+        "body": "Access bilingual registration steps, document checklists, and verified .gov.in portal links (PM SVANidhi, Udyam, e-Shram, CoV)."
       },
       {
-        "title": "Official Scheme Preparation",
-        "body": "Access bilingual registration guides, document checklists, and verified .gov.in portal links."
+        "title": "Local Service Provider Directory (Additional Module)",
+        "body": "Residents can also discover approved cobblers, plumbers, carpenters, electricians, tailors, and mechanics—with zero login required."
       }
     ],
-    "ctaFindVendors": "Explore Local Services",
+    "ctaFindVendors": "Open Vendor & Service Directory",
+    "ctaStreetVendors": "Browse Street Vendors",
+    "ctaServiceProviders": "Local Service Providers",
     "ctaVendorRegister": "Vendor Registration Info",
-    "ctaGuide": "Read Registration Guide",
-    "searchFormLabel": "Search local service providers",
+    "ctaGuide": "Municipal Registration Guide",
+    "searchFormLabel": "Search Vendors, Products & Services",
+    "searchPlaceholder": "Search a vendor, product, trade, or neighbourhood (e.g., vegetables, tea, mixer repair, Jayanagar)...",
     "searchCategoryLabel": "Service Category",
     "searchAllCategories": "All local trades",
     "searchLocationLabel": "Location / Locality",
     "searchLocationPlaceholder": "e.g., Jayanagar, Malleswaram, Indiranagar",
-    "searchButton": "Search Vendors",
+    "searchButton": "Search Directory",
     "clearFilter": "Show all trades",
     "filterResultAll": "Showing all 7 local trade categories supported on Seva Mitra.",
     "filterResultActive": "Filtered by:",
@@ -196,6 +206,11 @@
     "alreadyRegistered": "Already have a vendor account?",
     "signInHere": "Sign in here",
     "fields": {
+      "vendorTypeLabel": "Registration Type",
+      "vendorTypeHints": {
+        "street_vendor": "Primary Registry: Pushcarts, stalls, fruits/vegetables, snacks, flowers, crafts, and small goods.",
+        "service_provider": "Additional Directory: Plumbers, electricians, carpenters, tailors, cobblers, mechanics, and repair workers."
+      },
       "fullName": "Vendor Name",
       "fullNamePlaceholder": "Your full name",
       "businessName": "Shop / Stall Name (optional)",
@@ -214,7 +229,24 @@
       "category": "Service Category",
       "selectCategoryPlaceholder": "Choose your primary trade",
       "serviceDescription": "Short Description of Your Services",
-      "serviceDescriptionPlaceholder": "Briefly describe the repairs or services you offer and your experience"
+      "serviceDescriptionPlaceholder": "Briefly describe the repairs or services you offer and your experience",
+      "shopPhotosLabel": "Shop / Stall Photographs (up to 6 photos, JPG/PNG/WebP, max 2 MB each)",
+      "shopPhotosHint": "Upload clear photos of your shop, cart, or workspace so customers recognize you.",
+      "selectShopPhotos": "Add Shop Photo(s)",
+      "replacePhoto": "Replace",
+      "removePhoto": "Remove",
+      "coverPhotoBadge": "Cover Photo",
+      "verificationDocLabel": "Required Verification Document / Stall Proof",
+      "verificationDocHint": "Upload a photo of your shop/stall signboard, municipal vending pass, or utility bill (JPG/PNG/PDF, max 3 MB). Stored privately for admin review only. NEVER upload Aadhaar, PAN, or bank details.",
+      "selectVerificationDoc": "Select Verification Document",
+      "replaceVerificationDoc": "Replace Document",
+      "removeVerificationDoc": "Remove",
+      "verificationDocRequired": "Please upload a non-sensitive verification document or stall proof photo before registering.",
+      "uploadingPhotosProgress": "Uploading shop photographs...",
+      "uploadingProofProgress": "Uploading verification document...",
+      "syncingPendingUploads": "Finishing your onboarding photo and document uploads...",
+      "pendingUploadsComplete": "Your shop photos and verification document from registration have been uploaded securely.",
+      "confirmEmailWithPendingUploads": "Account created! Please check your email and click the confirmation link. When you sign in afterward, your selected photos and verification document will finish uploading automatically."
     },
     "privacyNote": "Privacy notice: Do not enter Aadhaar numbers, PAN numbers, or bank account details here.",
     "showPassword": "Show password",
@@ -227,6 +259,7 @@
     "createdAndRedirecting": "Account created! Redirecting to your vendor dashboard...",
     "areYouAdmin": "Seva Mitra administrator?",
     "adminLoginLink": "Sign in via Admin Portal",
+    "useAdminPortalError": "Administrator accounts must sign in through the Admin Portal. Please use Admin Login below.",
     "adminLogin": {
       "eyebrow": "Restricted Administration Access",
       "title": "Administrator Login",
@@ -237,6 +270,9 @@
       "vendorDeniedError": "Access denied: This account is registered as a vendor, not a Seva Mitra administrator. Please sign in through Vendor Login.",
       "notAdminError": "Access denied: Your account does not have Seva Mitra administrator permissions.",
       "inactiveError": "Access denied: This administrator account is currently inactive.",
+      "accessDeniedBadge": "Restricted Area",
+      "accessDeniedTitle": "Admin Access Denied",
+      "accessDeniedDesc": "Your signed-in account does not have Seva Mitra administrator authorization. Only the authorized administrator account can access the Admin Dashboard.",
       "areYouVendor": "Looking for your street-vendor dashboard?",
       "goToVendorLogin": "Go to Vendor Login"
     }
@@ -252,6 +288,7 @@
     "statusApprovedMsg": "Your profile has received the SevaMitra Verified badge and is eligible to appear in public directory searches. Note: This is platform verification only and is not government approval.",
     "statusRejectedMsg": "Your profile needs updates before it can be approved. Please review the note below, update your details, and save.",
     "rejectionReasonLabel": "Admin review note:",
+    "openMunicipalGuide": "Open Municipal Registration Guide",
     "profileOverviewTitle": "Your Public Listing Summary",
     "editProfileTitle": "Edit Vendor Profile",
     "editProfileSubtitle": "You can update your contact details, locality, working hours, availability, and service description at any time.",
@@ -262,23 +299,70 @@
       "phone": "Mobile Number",
       "whatsappNumber": "WhatsApp Number (optional)",
       "locality": "Locality / Neighbourhood",
-      "address": "Shop / Stand Landmark Address",
+      "address": "Shop Address & Landmark",
       "city": "City / Town",
-      "workingHours": "Working Hours",
+      "googleMapsUrl": "Google Maps Location Link (optional)",
+      "googleMapsPlaceholder": "https://maps.google.com/?q=12.9352,77.6245",
+      "useMyCoords": "Use Current Shop Location",
+      "coordsSaved": "Coordinates attached:",
+      "extraCategories": "Additional Service Categories (optional)",
+      "shopPhotos": "Shop Photographs (up to 6 photos)",
+      "uploadShopPhotos": "Upload Shop Photo(s)",
+      "removePhoto": "Remove",
+      "coverBadge": "Cover",
+      "verificationProof": "Stall / Shop Proof Photo (optional, admin-only — NEVER upload Aadhaar/PAN)",
+      "uploadProofBtn": "Upload Stall Photo / Proof",
+      "proofUploaded": "Verification file attached.",
+      "workingHours": "Operating Hours",
       "workingHoursPlaceholder": "e.g., 9:00 AM - 7:30 PM (Mon - Sat)",
-      "availabilityStatus": "Current Availability",
-      "bioEn": "Service Description (English)",
-      "bioKn": "Service Description (Kannada / ಕನ್ನಡ)"
+      "availabilityStatus": "Availability",
+      "bioEn": "Business Description (English)",
+      "bioKn": "Business Description (Kannada / ಕನ್ನಡ)"
     },
-    "saveProfile": "Save Profile Changes",
-    "profileSaved": "Your vendor profile changes have been saved.",
-    "noVendorProfileYet": "Your login is active, and you can complete your vendor profile below.",
-    "createProfileButton": "Save Vendor Profile",
+    "saveProfile": "Save Shop Details",
+    "profileSaved": "Your shop details and photos have been saved.",
+    "noVendorProfileYet": "Your login is active, and you can complete your shop profile below.",
+    "createProfileButton": "Save Shop Profile",
     "qrSlugLabel": "Profile Link Identifier",
     "tabs": {
-      "profile": "Overview & Profile",
-      "services": "Services & Rate Card",
+      "profile": "Manage Shop",
+      "services": "Manage Catalog",
       "qrCode": "My QR Code"
+    },
+    "catalog": {
+      "servicesTab": "Service Catalog",
+      "productsTab": "Product Catalog",
+      "uploadPhoto": "Upload Photograph",
+      "removePhoto": "Remove photo",
+      "photoUploaded": "Photo ready",
+      "categoryOptional": "Category (optional)",
+      "homeVisitLabel": "Home visit available for this service",
+      "homeVisitBadge": "Home visits available",
+      "products": {
+        "heading": "Product Catalog",
+        "subtitle": "Add physical items or products you sell with photographs, clear prices, categories, and stock availability.",
+        "addTitle": "Add New Product",
+        "editTitle": "Edit Product",
+        "titleEnLabel": "Product Name (English)",
+        "titleEnPlaceholder": "e.g., Brass Door Handle or Clay Pot",
+        "titleKnLabel": "Product Name (Kannada - optional)",
+        "titleKnPlaceholder": "e.g., ಮಣ್ಣಿನ ಮಡಿಕೆ",
+        "descriptionLabel": "Product Description (optional)",
+        "descriptionPlaceholder": "Mention size, material, or details",
+        "priceLabel": "Price (₹)",
+        "pricePlaceholder": "Enter product price",
+        "availableLabel": "Product is currently available",
+        "addButton": "Add Product",
+        "addingButton": "Adding...",
+        "updateButton": "Save Product",
+        "updatingButton": "Saving...",
+        "addedSuccess": "Product added to your catalog.",
+        "updatedSuccess": "Product updated.",
+        "deletedSuccess": "Product removed.",
+        "confirmDelete": "Remove this product from your catalog?",
+        "emptyTitle": "No products added yet",
+        "emptyDesc": "If you sell physical goods or spare parts, add products above so customers can browse them."
+      }
     },
     "services": {
       "heading": "Services & Rate Card",
@@ -350,6 +434,8 @@
     "filters": {
       "searchLabel": "Search vendors",
       "searchPlaceholder": "Search by vendor name, stall, locality, or phone",
+      "typeLabel": "Listing type",
+      "allTypes": "All types",
       "categoryLabel": "Filter by category",
       "allCategories": "All categories",
       "clear": "Clear filters"
@@ -394,48 +480,137 @@
       "approvingButton": "Approving...",
       "rejectButton": "Reject Profile",
       "rejectingButton": "Rejecting...",
+      "deleteButton": "Delete Vendor",
+      "deletingButton": "Deleting...",
+      "confirmDeletePrompt": "Confirm Delete Vendor? Active listings and catalog entries will be removed from customer search while keeping administrative records.",
+      "confirmDeleteButton": "Confirm Delete",
+      "deletedSuccess": "Vendor removed from active listings cleanly.",
+      "shopPhotosHeading": "Shop Photographs",
+      "noShopPhotos": "No shop photographs uploaded yet.",
+      "verificationDocHeading": "Uploaded Verification Document / Proof",
+      "noVerificationDoc": "No verification file uploaded.",
+      "openVerificationDoc": "Open Verification File",
+      "mapsLinkLabel": "Google Maps Location",
+      "productsHeading": "Listed Products",
+      "noProducts": "No products added by this vendor.",
       "approvedSuccess": "Vendor approved and granted the SevaMitra Verified badge.",
       "rejectedSuccess": "Vendor profile marked as rejected with review feedback."
+    },
+    "workspaceTabs": {
+      "vendors": "Vendor & Service Management",
+      "users": "Registered Users",
+      "categories": "Business & Service Categories"
+    },
+    "usersManager": {
+      "heading": "Registered Users Management",
+      "subtitle": "Monitor all registered accounts, view linked vendor profiles, and activate or deactivate non-admin accounts to maintain directory quality.",
+      "searchLabel": "Search users",
+      "searchPlaceholder": "Search by name, email, mobile number, or business name...",
+      "statusFilterLabel": "Account status",
+      "filterAll": "All users",
+      "filterActive": "Active only",
+      "filterInactive": "Inactive only",
+      "empty": "No registered users match your current filter.",
+      "colUser": "User",
+      "colRole": "Role",
+      "colLinkedProfile": "Linked Listing",
+      "colJoined": "Joined",
+      "colStatus": "Status",
+      "colAction": "Action",
+      "roleAdmin": "Administrator",
+      "roleVendor": "Vendor / Provider",
+      "statusActive": "Active",
+      "statusInactive": "Inactive",
+      "protectedAdmin": "Protected Admin",
+      "activateBtn": "Activate",
+      "deactivateBtn": "Deactivate",
+      "activatedSuccess": "User account activated.",
+      "deactivatedSuccess": "User account deactivated."
+    },
+    "categoriesManager": {
+      "heading": "Manage Service Categories",
+      "subtitle": "Add or update service categories, subcategories, and search keywords dynamically without editing code.",
+      "addTitle": "Add New Category",
+      "slugLabel": "URL Slug (lowercase, hyphens)",
+      "nameEnLabel": "Category Name (English)",
+      "nameKnLabel": "Category Name (Kannada)",
+      "descEnLabel": "Description (English)",
+      "subcategoriesLabel": "Subcategories (comma-separated)",
+      "keywordsLabel": "Search Keywords (comma-separated)",
+      "addBtn": "Save Category",
+      "savedMsg": "Category saved successfully."
     }
   },
   "directory": {
-    "eyebrow": "Public Vendor Directory",
-    "title": "Find Local Service Providers",
-    "subtitle": "Browse verified local street vendors and repair experts by service category and locality. No customer account or login is required.",
-    "searchKeywordLabel": "Vendor or Service Keyword",
-    "searchKeywordPlaceholder": "e.g., Raju, tailoring, tap repair",
+    "eyebrow": "Street Vendor Registry & Local Directory",
+    "title": "Vendor & Service Directory",
+    "subtitle": "Discover verified street vendors and product stalls in your neighbourhood, plus additional local repair and trade service providers—with direct Call and WhatsApp contact.",
+    "typeFilterLabel": "Filter between street vendors and local service providers",
+    "typeTabs": {
+      "all": "All Verified Listings",
+      "street_vendor": "Street Vendors (Stalls & Products)",
+      "service_provider": "Local Service Providers (Repairs & Trades)"
+    },
+    "searchKeywordLabel": "Search by vendor, product, or service",
+    "searchKeywordPlaceholder": "Search vendor name, product, repair service, or problem...",
     "searchLocalityLabel": "Locality / Neighbourhood",
     "searchLocalityPlaceholder": "e.g., Jayanagar, Malleswaram",
-    "categoryFilterLabel": "Filter by Service Category",
+    "useMyLocation": "Use My Location",
+    "detectingLocation": "Detecting location...",
+    "locationActive": "Sorted by nearest distance",
+    "locationAreaPrefix": "Detected location:",
+    "locationDetectedFallback": "Current location detected",
+    "filterByDetectedArea": "Filter by area",
+    "clearLocation": "Clear location",
+    "locationDenied": "Location permission was denied. You can still type your locality or neighbourhood manually above.",
+    "locationUnavailable": "Your current location could not be detected by the browser. Please enter your locality manually.",
+    "locationTimeout": "Location detection timed out. Please try again or enter your locality manually.",
+    "locationInsecure": "Browser location requires HTTPS or localhost. Please type your locality manually.",
+    "vendorNoCoords": "Location unavailable (vendor has not added map coordinates yet)",
+    "someVendorsNoCoords": "Some listed vendors have not added map coordinates yet and appear below distance-sorted results.",
+    "distanceKm": "km away",
+    "categoryFilterLabel": "Browse Main Service Categories",
+    "subcategoriesHeading": "Popular services in this category",
     "allCategories": "All Categories",
-    "applySearch": "Search Vendors",
+    "applySearch": "Find Local Services",
     "clearFilters": "Clear filters",
-    "resultsCount": "approved service provider(s) found",
-    "noResultsTitle": "No approved vendors matched your search",
-    "noResultsDesc": "Try clearing your locality or category filter, or check back as more local providers complete Seva Mitra verification.",
+    "resultsCount": "approved local business(es) found",
+    "noResultsTitle": "No matching service providers found right now",
+    "noResultsDesc": "Try another search term (for example: mixer repair, puncture repair, slipper repair, key duplication) or clear your category and locality filters.",
     "showAllVendors": "Show all approved vendors",
     "loadError": "Unable to load the vendor directory right now. Please try again shortly.",
     "viewProfile": "View Profile",
     "noBio": "Local neighbourhood service provider.",
     "workingHoursNotSet": "Hours not specified",
     "breadcrumbHome": "Home",
-    "breadcrumbVendors": "Find Vendors",
+    "breadcrumbVendors": "Find Local Services",
     "profile": {
-      "ownerLabel": "Service Provider",
+      "ownerLabel": "Vendor Name",
       "localityLabel": "Locality",
-      "addressLabel": "Shop / Stand Address",
-      "hoursLabel": "Working Hours",
-      "phoneLabel": "Phone Number",
+      "mapPinUnavailable": "Map coordinates not added by vendor yet",
+      "addressLabel": "Shop Address",
+      "hoursLabel": "Operating Hours",
+      "phoneLabel": "Contact Number",
       "availabilityLabel": "Availability",
-      "aboutHeading": "About Services",
-      "noAbout": "This vendor has not added a detailed service description yet.",
-      "servicesHeading": "Services & Rate Card",
+      "categoriesLabel": "Service Categories",
+      "shopPhotosHeading": "Shop Photographs",
+      "viewLocationBtn": "View Location",
+      "callVendorBtn": "Call Vendor",
+      "viewProductsBtn": "View Products",
+      "viewServicesBtn": "View Services",
+      "aboutHeading": "Business Description",
+      "noAbout": "This vendor has not added a detailed business description yet.",
+      "servicesHeading": "Services Catalog & Rates",
+      "productsHeading": "Products Catalog",
+      "noProducts": "No products listed by this vendor.",
+      "inStock": "Available",
+      "outOfStock": "Unavailable",
       "noServices": "No individual rate-card items have been listed yet. Contact the vendor directly using Call or WhatsApp for pricing.",
       "contactHeading": "Direct Contact",
       "contactSubtext": "Reach this vendor directly by phone or WhatsApp—no customer login required.",
       "verifiedTitle": "SevaMitra Verified Profile",
       "verifiedNotice": "This badge indicates that the vendor's Seva Mitra profile has been reviewed by a platform administrator. It is not a government license or municipal approval.",
-      "backToDirectory": "Back to Find Vendors",
+      "backToDirectory": "Back to Find Local Services",
       "qrHeading": "Share Profile QR Code",
       "qrSubtext": "Scan this QR code with any phone camera to open this vendor's Seva Mitra profile.",
       "priceUnits": {
@@ -780,189 +955,421 @@
     "backToTopics": "Return to main topics",
     "externalBadge": "Official External Link",
     "quickSuggestions": [
-      { "intentId": "find_plumber", "label": "Find a nearby plumber" },
-      { "intentId": "customer_contact", "label": "How to contact a vendor" },
-      { "intentId": "vendor_register", "label": "How to register as a vendor" },
-      { "intentId": "vendor_services", "label": "Add services & rate cards" },
-      { "intentId": "vendor_qr", "label": "Get my vendor QR code" },
-      { "intentId": "gov_registration", "label": "Street vendor registration & CoV" },
-      { "intentId": "gov_svanidhi", "label": "PM SVANidhi & official links" },
-      { "intentId": "website_learning", "label": "Learning Centre (PDFs & WhatsApp)" }
+      {
+        "intentId": "find_plumber",
+        "label": "Find a nearby plumber"
+      },
+      {
+        "intentId": "customer_contact",
+        "label": "How to contact a vendor"
+      },
+      {
+        "intentId": "vendor_register",
+        "label": "How to register as a vendor"
+      },
+      {
+        "intentId": "vendor_services",
+        "label": "Add services & rate cards"
+      },
+      {
+        "intentId": "vendor_qr",
+        "label": "Get my vendor QR code"
+      },
+      {
+        "intentId": "gov_registration",
+        "label": "Street vendor registration & CoV"
+      },
+      {
+        "intentId": "gov_svanidhi",
+        "label": "PM SVANidhi & official links"
+      },
+      {
+        "intentId": "website_learning",
+        "label": "Learning Centre (PDFs & WhatsApp)"
+      }
     ],
     "mainTopics": [
-      { "intentId": "customer_find", "label": "Customer: Find Local Vendors" },
-      { "intentId": "vendor_register", "label": "Vendor: Registration & Dashboard" },
-      { "intentId": "gov_registration", "label": "Government Guide & Official Portals" },
-      { "intentId": "website_learning", "label": "Learning Centre & Website Help" }
+      {
+        "intentId": "customer_find",
+        "label": "Customer: Find Local Services"
+      },
+      {
+        "intentId": "vendor_register",
+        "label": "Vendor: Registration & Dashboard"
+      },
+      {
+        "intentId": "gov_registration",
+        "label": "Government Guide & Official Portals"
+      },
+      {
+        "intentId": "website_learning",
+        "label": "Learning Centre & Website Help"
+      }
     ],
     "intents": {
       "welcome": {
         "answer": "Hello! I am the SevaMitra Smart Assistant. I can help customers find nearby approved repair workers, help vendors manage profiles, rate cards, and QR codes, or point you to verified official government registration information.",
         "links": [
-          { "label": "Find Vendors", "href": "/vendors", "external": false },
-          { "label": "Registration Guide", "href": "/registration-guide", "external": false },
-          { "label": "Learning Centre", "href": "/learning", "external": false }
+          {
+            "label": "Find Local Services",
+            "href": "/vendors",
+            "external": false
+          },
+          {
+            "label": "Registration Guide",
+            "href": "/registration-guide",
+            "external": false
+          },
+          {
+            "label": "Learning Centre",
+            "href": "/learning",
+            "external": false
+          }
         ]
       },
       "customer_find": {
         "answer": "You can search approved neighbourhood service providers by category (cobbler, plumber, carpenter, electrician, tailor, bicycle repair, and more) and locality without creating any customer account.",
         "links": [
-          { "label": "Open Vendor Directory", "href": "/vendors", "external": false }
+          {
+            "label": "Open Find Local Services",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_plumber": {
         "answer": "To find a nearby plumber for tap repairs, pipe leaks, or fittings, open the Vendor Directory filtered for Plumbers and type your locality (for example, Jayanagar or Malleswaram). No customer login is required.",
         "links": [
-          { "label": "Browse Approved Plumbers", "href": "/vendors?category=plumber", "external": false },
-          { "label": "All Categories", "href": "/vendors", "external": false }
+          {
+            "label": "Browse Approved Plumbers",
+            "href": "/vendors?category=plumber",
+            "external": false
+          },
+          {
+            "label": "All Categories",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_cobbler": {
         "answer": "You can browse approved cobblers for footwear repair, stitching, sole replacement, and polishing in the Vendor Directory and filter by your neighbourhood.",
         "links": [
-          { "label": "Browse Approved Cobblers", "href": "/vendors?category=cobbler", "external": false },
-          { "label": "All Categories", "href": "/vendors", "external": false }
+          {
+            "label": "Browse Approved Cobblers",
+            "href": "/vendors?category=cobbler",
+            "external": false
+          },
+          {
+            "label": "All Categories",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_electrician": {
         "answer": "To search for local electricians for switches, fans, wiring checks, or small appliances, open the Electrician filter in the Vendor Directory and enter your area name.",
         "links": [
-          { "label": "Browse Approved Electricians", "href": "/vendors?category=electrician", "external": false },
-          { "label": "All Categories", "href": "/vendors", "external": false }
+          {
+            "label": "Browse Approved Electricians",
+            "href": "/vendors?category=electrician",
+            "external": false
+          },
+          {
+            "label": "All Categories",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_carpenter": {
         "answer": "Open the Carpenter category in the Vendor Directory to find verified carpenters for door hinges, locks, and furniture repair near your locality.",
         "links": [
-          { "label": "Browse Approved Carpenters", "href": "/vendors?category=carpenter", "external": false },
-          { "label": "All Categories", "href": "/vendors", "external": false }
+          {
+            "label": "Browse Approved Carpenters",
+            "href": "/vendors?category=carpenter",
+            "external": false
+          },
+          {
+            "label": "All Categories",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_tailor": {
         "answer": "Browse approved tailors in your neighbourhood for alterations, zip replacements, blouse stitching, and uniform repairs directly in the Vendor Directory.",
         "links": [
-          { "label": "Browse Approved Tailors", "href": "/vendors?category=tailor", "external": false },
-          { "label": "All Categories", "href": "/vendors", "external": false }
+          {
+            "label": "Browse Approved Tailors",
+            "href": "/vendors?category=tailor",
+            "external": false
+          },
+          {
+            "label": "All Categories",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_bicycle": {
         "answer": "For puncture repair, brake tuning, or chain servicing, check approved Bicycle Repair workers filtered by your locality.",
         "links": [
-          { "label": "Browse Bicycle Repair", "href": "/vendors?category=bicycle-repair", "external": false },
-          { "label": "All Categories", "href": "/vendors", "external": false }
+          {
+            "label": "Browse Bicycle Repair",
+            "href": "/vendors?category=bicycle-repair",
+            "external": false
+          },
+          {
+            "label": "All Categories",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "find_other": {
         "answer": "Explore Other Local Services for umbrella repair, knife sharpening, gas stove work, and lock services across localities.",
         "links": [
-          { "label": "Browse Other Local Services", "href": "/vendors?category=other", "external": false }
+          {
+            "label": "Browse Other Local Services",
+            "href": "/vendors?category=other",
+            "external": false
+          }
         ]
       },
       "customer_contact": {
-        "answer": "Open any approved vendor card in the Vendor Directory and click 'View Profile'. You will see their phone number, working hours, service rate card, and direct one-tap Call and WhatsApp buttons—no customer login needed.",
+        "answer": "Open any approved vendor card in Find Local Services and click 'View Profile'. You will see their phone number, working hours, service rate card, and direct one-tap Call and WhatsApp buttons—no customer login needed.",
         "links": [
-          { "label": "Go to Vendor Directory", "href": "/vendors", "external": false }
+          {
+            "label": "Go to Find Local Services",
+            "href": "/vendors",
+            "external": false
+          }
         ]
       },
       "vendor_register": {
         "answer": "Vendors can create an account on the Vendor Sign Up page using their name, 10-digit mobile number, email, password, locality, trade category, and a short service description. After confirming your email, your profile starts as Pending Review until an administrator approves it.",
         "links": [
-          { "label": "Vendor Sign Up", "href": "/register", "external": false },
-          { "label": "Vendor Login", "href": "/login", "external": false }
+          {
+            "label": "Vendor Sign Up",
+            "href": "/register",
+            "external": false
+          },
+          {
+            "label": "Vendor Login",
+            "href": "/login",
+            "external": false
+          }
         ]
       },
       "vendor_login": {
         "answer": "Registered vendors sign in on the Vendor Login page using their email and password. If you forgot your password, use Forgot Password. (Platform administrators use the separate Admin Login page.)",
         "links": [
-          { "label": "Vendor Login", "href": "/login", "external": false },
-          { "label": "Forgot Password", "href": "/forgot-password", "external": false },
-          { "label": "Admin Login", "href": "/admin/login", "external": false }
+          {
+            "label": "Vendor Login",
+            "href": "/login",
+            "external": false
+          },
+          {
+            "label": "Forgot Password",
+            "href": "/forgot-password",
+            "external": false
+          },
+          {
+            "label": "Admin Login",
+            "href": "/admin/login",
+            "external": false
+          }
         ]
       },
       "vendor_profile": {
         "answer": "Sign in to your Vendor Dashboard and open the 'Overview & Profile' tab to update your stall name, phone/WhatsApp number, locality, landmark address, working hours, availability status, and English/Kannada descriptions.",
         "links": [
-          { "label": "Open Vendor Dashboard", "href": "/vendor/dashboard", "external": false }
+          {
+            "label": "Open Vendor Dashboard",
+            "href": "/vendor/dashboard",
+            "external": false
+          }
         ]
       },
       "vendor_services": {
         "answer": "In your Vendor Dashboard, select the 'Services & Rate Card' tab. You can add, edit, or delete services and enter your own explicit price (Fixed price, Starting from, Per hour, or Per visit, plus optional max range). Seva Mitra never invents prices.",
         "links": [
-          { "label": "Manage Services in Dashboard", "href": "/vendor/dashboard", "external": false }
+          {
+            "label": "Manage Services in Dashboard",
+            "href": "/vendor/dashboard",
+            "external": false
+          }
         ]
       },
       "vendor_qr": {
         "answer": "Sign in to your Vendor Dashboard and open the 'My QR Code' tab to view and download a printable PNG QR card linked directly to your public Seva Mitra profile. Customers can also view and scan your QR card from your public profile sidebar.",
         "links": [
-          { "label": "Open My QR Code (Dashboard)", "href": "/vendor/dashboard", "external": false }
+          {
+            "label": "Open My QR Code (Dashboard)",
+            "href": "/vendor/dashboard",
+            "external": false
+          }
         ]
       },
       "vendor_status": {
         "answer": "'Pending Review' means your vendor profile is waiting for a Seva Mitra administrator check and stays hidden from public search until approved. 'SevaMitra Verified' means a platform administrator verified your profile on Seva Mitra—this is platform verification only, not government registration or a municipal license.",
         "links": [
-          { "label": "Vendor Dashboard", "href": "/vendor/dashboard", "external": false },
-          { "label": "Registration Guide", "href": "/registration-guide", "external": false }
+          {
+            "label": "Vendor Dashboard",
+            "href": "/vendor/dashboard",
+            "external": false
+          },
+          {
+            "label": "Registration Guide",
+            "href": "/registration-guide",
+            "external": false
+          }
         ]
       },
       "gov_registration": {
         "answer": "Important: Seva Mitra is NOT a government portal and does not issue registration certificates or approve government schemes. Under the Street Vendors Act, 2014, local municipalities and Town Vending Committees (TVCs) survey urban street vendors and issue Certificates of Vending (CoV) or Letters of Recommendation (LoR). Always apply only on official .gov.in portals or local municipal / Karnataka One centers.",
         "links": [
-          { "label": "Open Registration Guide", "href": "/registration-guide", "external": false },
-          { "label": "Official Government Links", "href": "/registration-guide#official-links", "external": false }
+          {
+            "label": "Open Registration Guide",
+            "href": "/registration-guide",
+            "external": false
+          },
+          {
+            "label": "Official Government Links",
+            "href": "/registration-guide#official-links",
+            "external": false
+          }
         ]
       },
       "gov_svanidhi": {
         "answer": "PM SVANidhi is a central scheme under the Ministry of Housing and Urban Affairs (MoHUA) for eligible urban street vendors (such as those with a ULB Certificate of Vending / ID card, survey listing, or Town Vending Committee Letter of Recommendation). Check current eligibility and submit applications only on official government portals—not on Seva Mitra.",
         "links": [
-          { "label": "PM SVANidhi on myScheme (Official)", "href": "https://www.myscheme.gov.in/schemes/pm-svanidhi", "external": true },
-          { "label": "JanSamarth Portal (Official)", "href": "https://www.jansamarth.in/", "external": true },
-          { "label": "Seva Mitra Official Links", "href": "/registration-guide#official-links", "external": false }
+          {
+            "label": "PM SVANidhi on myScheme (Official)",
+            "href": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
+            "external": true
+          },
+          {
+            "label": "JanSamarth Portal (Official)",
+            "href": "https://www.jansamarth.in/",
+            "external": true
+          },
+          {
+            "label": "Seva Mitra Official Links",
+            "href": "/registration-guide#official-links",
+            "external": false
+          }
         ]
       },
       "gov_udyam_eshram": {
         "answer": "Eligible unorganised workers can check registration details on the official e-Shram portal, and eligible small/micro service businesses can check free registration on the official Udyam Registration portal. In Karnataka, citizen services are also listed on Seva Sindhu and Karnataka One.",
         "links": [
-          { "label": "e-Shram Official Portal", "href": "https://eshram.gov.in/", "external": true },
-          { "label": "Udyam Registration Official Portal", "href": "https://udyamregistration.gov.in/", "external": true },
-          { "label": "Seva Sindhu Karnataka (Official)", "href": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English", "external": true }
+          {
+            "label": "e-Shram Official Portal",
+            "href": "https://eshram.gov.in/",
+            "external": true
+          },
+          {
+            "label": "Udyam Registration Official Portal",
+            "href": "https://udyamregistration.gov.in/",
+            "external": true
+          },
+          {
+            "label": "Seva Sindhu Karnataka (Official)",
+            "href": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+            "external": true
+          }
         ]
       },
       "gov_documents": {
         "answer": "Official portals commonly ask for an active mobile number, government identity/address proof, proof of street vending (CoV, ULB ID, survey slip, or LoR where applicable), photos, and a bank passbook for credit schemes. For your safety, never enter Aadhaar, PAN, OTPs, or bank numbers inside Seva Mitra or this chat—use our browser-only Document Preparation Checklist instead.",
         "links": [
-          { "label": "Interactive Document Checklist", "href": "/registration-guide#document-checklist", "external": false },
-          { "label": "Download Checklist PDF (EN/ಕನ್ನಡ)", "href": "/guides/vendor-document-checklist-en-kn.pdf", "external": false }
+          {
+            "label": "Interactive Document Checklist",
+            "href": "/registration-guide#document-checklist",
+            "external": false
+          },
+          {
+            "label": "Download Checklist PDF (EN/ಕನ್ನಡ)",
+            "href": "/guides/vendor-document-checklist-en-kn.pdf",
+            "external": false
+          }
         ]
       },
       "website_learning": {
         "answer": "The Seva Mitra Learning Centre is open without login and provides English and Kannada guidance on safe smartphone habits, WhatsApp customer communication, printing and using QR codes, keeping simple price/work records, downloadable bilingual PDFs, and verified official video channels.",
         "links": [
-          { "label": "Open Learning Centre", "href": "/learning", "external": false },
-          { "label": "Registration Prep PDF", "href": "/guides/official-registration-steps-en-kn.pdf", "external": false }
+          {
+            "label": "Open Learning Centre",
+            "href": "/learning",
+            "external": false
+          },
+          {
+            "label": "Registration Prep PDF",
+            "href": "/guides/official-registration-steps-en-kn.pdf",
+            "external": false
+          }
         ]
       },
       "website_overview": {
-        "answer": "Here are the main sections of Seva Mitra: Find Vendors (public directory), Registration Guide (official steps, interactive checklist, and .gov.in links), Learning Centre (digital literacy PDFs & videos), Vendor Dashboard (profile, rate cards & QR code), and dedicated Vendor/Admin login pages.",
+        "answer": "Here are the main sections of Seva Mitra: Find Local Services (public directory), Registration Guide (official steps, interactive checklist, and .gov.in links), Learning Centre (digital literacy PDFs & videos), Vendor Dashboard (profile, rate cards & QR code), and dedicated Vendor/Admin login pages.",
         "links": [
-          { "label": "Find Vendors", "href": "/vendors", "external": false },
-          { "label": "Registration Guide", "href": "/registration-guide", "external": false },
-          { "label": "Learning Centre", "href": "/learning", "external": false },
-          { "label": "Vendor Login", "href": "/login", "external": false }
+          {
+            "label": "Find Local Services",
+            "href": "/vendors",
+            "external": false
+          },
+          {
+            "label": "Registration Guide",
+            "href": "/registration-guide",
+            "external": false
+          },
+          {
+            "label": "Learning Centre",
+            "href": "/learning",
+            "external": false
+          },
+          {
+            "label": "Vendor Login",
+            "href": "/login",
+            "external": false
+          }
         ]
       },
       "privacy_safety": {
         "answer": "Security notice: Do NOT type Aadhaar numbers, PAN numbers, passwords, SMS OTPs, or bank/UPI details into this chat or unofficial websites. Seva Mitra never collects Aadhaar, PAN, or bank details. To reset a forgotten Seva Mitra password, use the official Forgot Password page.",
         "links": [
-          { "label": "Forgot Password", "href": "/forgot-password", "external": false },
-          { "label": "Safe Document Checklist", "href": "/registration-guide#document-checklist", "external": false }
+          {
+            "label": "Forgot Password",
+            "href": "/forgot-password",
+            "external": false
+          },
+          {
+            "label": "Safe Document Checklist",
+            "href": "/registration-guide#document-checklist",
+            "external": false
+          }
         ]
       },
       "fallback": {
         "answer": "I could not match that exact question safely, and I never guess or invent answers. Please choose one of the main topics below or try keywords like 'find plumber', 'contact vendor', 'register', 'rate card', 'QR code', 'PM SVANidhi', 'e-Shram', or 'Learning Centre'.",
         "links": [
-          { "label": "Find Vendors", "href": "/vendors", "external": false },
-          { "label": "Registration Guide", "href": "/registration-guide", "external": false },
-          { "label": "Learning Centre", "href": "/learning", "external": false }
+          {
+            "label": "Find Local Services",
+            "href": "/vendors",
+            "external": false
+          },
+          {
+            "label": "Registration Guide",
+            "href": "/registration-guide",
+            "external": false
+          },
+          {
+            "label": "Learning Centre",
+            "href": "/learning",
+            "external": false
+          }
         ]
       }
     }
@@ -1003,6 +1410,8 @@
     "forbidden": "You do not have permission to perform this action.",
     "notFound": "The requested record was not found.",
     "uploadTooLarge": "The selected file is too large. Please choose a smaller file.",
-    "invalidFileType": "Unsupported file type. Please upload JPG, PNG, or PDF."
+    "invalidFileType": "Unsupported file type. Please upload JPG, PNG, or WebP/PDF.",
+    "invalidMapsUrl": "Please enter a valid Google Maps link (maps.google.com or maps.app.goo.gl).",
+    "migrationRequired": "Database upgrade note: Run supabase/master_upgrade_migration.sql in Supabase SQL Editor to enable this feature."
   }
 }

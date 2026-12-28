@@ -6,12 +6,26 @@ import {
   type VendorServiceInput,
 } from "@/lib/validators/vendorServices";
 
-const SERVICE_SELECT =
+const BASE_SERVICE_SELECT =
   "id, vendor_id, title_en, title_kn, description, price_min, price_max, price_unit, is_active, sort_order, created_at, updated_at";
+
+const FULL_SERVICE_SELECT =
+  "id, vendor_id, category_id, title_en, title_kn, description, price_min, price_max, price_unit, photo_path, home_visit_available, is_active, sort_order, created_at, updated_at";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
+
+function isMissingColumn(err: { code?: string; message?: string } | null) {
+  if (!err) return false;
+  const msg = (err.message ?? "").toLowerCase();
+  return (
+    err.code === "42703" ||
+    msg.includes("home_visit_available") ||
+    msg.includes("photo_path") ||
+    msg.includes("category_id")
+  );
+}
 
 export async function PUT(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
@@ -58,31 +72,63 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     );
   }
 
-  const { data: updatedService, error: updateErr } = await supabase
+  const fullUpdate = await supabase
     .from("services")
     .update({
+      category_id: sanitized.categoryId,
       title_en: sanitized.titleEn,
       title_kn: sanitized.titleKn,
       description: sanitized.description,
       price_min: sanitized.priceMin,
       price_max: sanitized.priceMax,
       price_unit: sanitized.priceUnit,
+      photo_path: sanitized.photoPath,
+      home_visit_available: sanitized.homeVisitAvailable,
       is_active: sanitized.isActive,
     })
     .eq("id", id)
     .eq("vendor_id", vendor.id)
-    .select(SERVICE_SELECT)
+    .select(FULL_SERVICE_SELECT)
     .maybeSingle();
 
-  if (updateErr) {
+  if (fullUpdate.error && isMissingColumn(fullUpdate.error)) {
+    const baseUpdate = await supabase
+      .from("services")
+      .update({
+        title_en: sanitized.titleEn,
+        title_kn: sanitized.titleKn,
+        description: sanitized.description,
+        price_min: sanitized.priceMin,
+        price_max: sanitized.priceMax,
+        price_unit: sanitized.priceUnit,
+        is_active: sanitized.isActive,
+      })
+      .eq("id", id)
+      .eq("vendor_id", vendor.id)
+      .select(BASE_SERVICE_SELECT)
+      .maybeSingle();
+
+    if (baseUpdate.error) {
+      return NextResponse.json({ errorCode: "generic" }, { status: 500 });
+    }
+    if (!baseUpdate.data) {
+      return NextResponse.json({ errorCode: "notFound" }, { status: 404 });
+    }
+    return NextResponse.json({
+      service: baseUpdate.data,
+      migrationRequired: true,
+    });
+  }
+
+  if (fullUpdate.error) {
     return NextResponse.json({ errorCode: "generic" }, { status: 500 });
   }
 
-  if (!updatedService) {
+  if (!fullUpdate.data) {
     return NextResponse.json({ errorCode: "notFound" }, { status: 404 });
   }
 
-  return NextResponse.json({ service: updatedService });
+  return NextResponse.json({ service: fullUpdate.data });
 }
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {

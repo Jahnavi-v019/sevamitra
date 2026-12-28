@@ -1,7 +1,14 @@
 export type UserRole = "vendor" | "admin";
+export type VendorType = "street_vendor" | "service_provider";
 export type PreferredLanguage = "en" | "kn";
 export type VendorVerificationStatus = "pending" | "approved" | "rejected";
-export type VendorAvailabilityStatus = "available" | "busy" | "offline";
+export type VendorAvailabilityStatus =
+  | "available"
+  | "busy"
+  | "offline"
+  | "unavailable"
+  | "home_visits"
+  | "shop_only";
 export type ServicePriceUnit =
   | "fixed"
   | "starting_from"
@@ -14,6 +21,7 @@ export type LearningTopic =
   | "portal_usage"
   | "government_schemes";
 export type LearningLanguage = "en" | "kn" | "both";
+export type AdminAuditAction = "approved" | "rejected" | "deleted";
 
 export type UserRow = {
   id: string;
@@ -34,6 +42,10 @@ export type CategoryRow = {
   name_kn: string;
   description_en: string;
   description_kn: string;
+  icon_name: string;
+  category_group?: VendorType;
+  subcategories: string[];
+  search_keywords: string[];
   sort_order: number;
   is_active: boolean;
   created_at: string;
@@ -44,6 +56,7 @@ export type VendorRow = {
   id: string;
   user_id: string;
   category_id: string;
+  vendor_type?: VendorType;
   business_name: string;
   owner_name: string;
   bio_en: string;
@@ -56,12 +69,19 @@ export type VendorRow = {
   working_hours: string;
   availability_status: VendorAvailabilityStatus;
   photo_path: string | null;
+  shop_photos: string[];
+  google_maps_url: string;
+  latitude: number | null;
+  longitude: number | null;
   verification_proof_path: string | null;
   verification_status: VendorVerificationStatus;
   rejection_reason: string | null;
   admin_note: string;
   verified_by: string | null;
   verified_at: string | null;
+  is_deleted: boolean;
+  deleted_at: string | null;
+  deleted_by: string | null;
   qr_slug: string;
   created_at: string;
   updated_at: string;
@@ -82,24 +102,66 @@ export type PublicVendorViewRow = {
   working_hours: string;
   availability_status: VendorAvailabilityStatus;
   photo_path: string | null;
+  shop_photos?: string[];
+  google_maps_url?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  vendor_type?: VendorType;
   verification_status: VendorVerificationStatus;
   qr_slug: string;
+  created_at: string;
+};
+
+export type VendorCategoryRow = {
+  vendor_id: string;
+  category_id: string;
   created_at: string;
 };
 
 export type ServiceRow = {
   id: string;
   vendor_id: string;
+  category_id?: string | null;
   title_en: string;
   title_kn: string;
   description: string;
   price_min: number;
   price_max: number | null;
   price_unit: ServicePriceUnit;
+  photo_path?: string | null;
+  home_visit_available?: boolean;
   is_active: boolean;
   sort_order: number;
   created_at: string;
   updated_at: string;
+};
+
+export type ProductRow = {
+  id: string;
+  vendor_id: string;
+  category_id: string | null;
+  title_en: string;
+  title_kn: string;
+  description: string;
+  price: number;
+  photo_path: string | null;
+  is_available: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type AdminVendorAuditRow = {
+  id: string;
+  vendor_id: string | null;
+  user_id: string | null;
+  action: AdminAuditAction;
+  business_name: string;
+  owner_name: string;
+  note: string;
+  snapshot: Record<string, unknown>;
+  acted_by: string | null;
+  created_at: string;
 };
 
 export type LearningResourceRow = {
@@ -154,6 +216,10 @@ export type Database = {
           name_kn: string;
           description_en?: string;
           description_kn?: string;
+          icon_name?: string;
+          category_group?: VendorType;
+          subcategories?: string[];
+          search_keywords?: string[];
           sort_order?: number;
           is_active?: boolean;
           created_at?: string;
@@ -165,6 +231,10 @@ export type Database = {
           name_kn?: string;
           description_en?: string;
           description_kn?: string;
+          icon_name?: string;
+          category_group?: VendorType;
+          subcategories?: string[];
+          search_keywords?: string[];
           sort_order?: number;
           is_active?: boolean;
           updated_at?: string;
@@ -177,6 +247,7 @@ export type Database = {
           id?: string;
           user_id: string;
           category_id: string;
+          vendor_type?: VendorType;
           business_name: string;
           owner_name: string;
           bio_en?: string;
@@ -189,18 +260,26 @@ export type Database = {
           working_hours?: string;
           availability_status?: VendorAvailabilityStatus;
           photo_path?: string | null;
+          shop_photos?: string[];
+          google_maps_url?: string;
+          latitude?: number | null;
+          longitude?: number | null;
           verification_proof_path?: string | null;
           verification_status?: VendorVerificationStatus;
           rejection_reason?: string | null;
           admin_note?: string;
           verified_by?: string | null;
           verified_at?: string | null;
+          is_deleted?: boolean;
+          deleted_at?: string | null;
+          deleted_by?: string | null;
           qr_slug: string;
           created_at?: string;
           updated_at?: string;
         };
         Update: {
           category_id?: string;
+          vendor_type?: VendorType;
           business_name?: string;
           owner_name?: string;
           bio_en?: string;
@@ -213,12 +292,19 @@ export type Database = {
           working_hours?: string;
           availability_status?: VendorAvailabilityStatus;
           photo_path?: string | null;
+          shop_photos?: string[];
+          google_maps_url?: string;
+          latitude?: number | null;
+          longitude?: number | null;
           verification_proof_path?: string | null;
           verification_status?: VendorVerificationStatus;
           rejection_reason?: string | null;
           admin_note?: string;
           verified_by?: string | null;
           verified_at?: string | null;
+          is_deleted?: boolean;
+          deleted_at?: string | null;
+          deleted_by?: string | null;
           qr_slug?: string;
           updated_at?: string;
         };
@@ -239,29 +325,48 @@ export type Database = {
           },
         ];
       };
+      vendor_categories: {
+        Row: VendorCategoryRow;
+        Insert: {
+          vendor_id: string;
+          category_id: string;
+          created_at?: string;
+        };
+        Update: {
+          vendor_id?: string;
+          category_id?: string;
+        };
+        Relationships: [];
+      };
       services: {
         Row: ServiceRow;
         Insert: {
           id?: string;
           vendor_id: string;
+          category_id?: string | null;
           title_en: string;
           title_kn?: string;
           description?: string;
           price_min: number;
           price_max?: number | null;
           price_unit?: ServicePriceUnit;
+          photo_path?: string | null;
+          home_visit_available?: boolean;
           is_active?: boolean;
           sort_order?: number;
           created_at?: string;
           updated_at?: string;
         };
         Update: {
+          category_id?: string | null;
           title_en?: string;
           title_kn?: string;
           description?: string;
           price_min?: number;
           price_max?: number | null;
           price_unit?: ServicePriceUnit;
+          photo_path?: string | null;
+          home_visit_available?: boolean;
           is_active?: boolean;
           sort_order?: number;
           updated_at?: string;
@@ -275,6 +380,62 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      products: {
+        Row: ProductRow;
+        Insert: {
+          id?: string;
+          vendor_id: string;
+          category_id?: string | null;
+          title_en: string;
+          title_kn?: string;
+          description?: string;
+          price: number;
+          photo_path?: string | null;
+          is_available?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          category_id?: string | null;
+          title_en?: string;
+          title_kn?: string;
+          description?: string;
+          price?: number;
+          photo_path?: string | null;
+          is_available?: boolean;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "products_vendor_id_fkey";
+            columns: ["vendor_id"];
+            isOneToOne: false;
+            referencedRelation: "vendors";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      admin_vendor_audit: {
+        Row: AdminVendorAuditRow;
+        Insert: {
+          id?: string;
+          vendor_id?: string | null;
+          user_id?: string | null;
+          action: AdminAuditAction;
+          business_name?: string;
+          owner_name?: string;
+          note?: string;
+          snapshot?: Record<string, unknown>;
+          acted_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          note?: string;
+        };
+        Relationships: [];
       };
       learning_resources: {
         Row: LearningResourceRow;

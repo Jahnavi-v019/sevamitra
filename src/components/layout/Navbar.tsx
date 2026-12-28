@@ -73,9 +73,17 @@ function NavbarContent({ pathname }: { pathname: string }) {
       setUserRole(roleRow?.role === "admin" ? "admin" : "vendor");
     };
 
+    const handleCustomAuthEvent = () => {
+      supabase.auth.getUser().then(({ data }) => {
+        syncUser(data.user?.id);
+      });
+    };
+
     supabase.auth.getUser().then(({ data }) => {
       syncUser(data.user?.id);
     });
+
+    window.addEventListener("sevamitra-auth-change", handleCustomAuthEvent);
 
     const {
       data: { subscription },
@@ -83,8 +91,11 @@ function NavbarContent({ pathname }: { pathname: string }) {
       syncUser(session?.user?.id);
     });
 
-    return () => subscription.unsubscribe();
-  }, []);
+    return () => {
+      window.removeEventListener("sevamitra-auth-change", handleCustomAuthEvent);
+      subscription.unsubscribe();
+    };
+  }, [pathname]);
 
   const handleLogout = async () => {
     const targetLogin = userRole === "admin" ? "/admin/login" : "/login";
@@ -144,7 +155,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 <Link
                   href={userRole === "admin" ? "/admin" : "/vendor/dashboard"}
                   aria-current={
-                    (userRole === "admin" && pathname.startsWith("/admin")) ||
+                    (userRole === "admin" && pathname.startsWith("/admin") && pathname !== "/admin/login") ||
                       (userRole !== "admin" && pathname.startsWith("/vendor"))
                       ? "page"
                       : undefined
@@ -154,6 +165,12 @@ function NavbarContent({ pathname }: { pathname: string }) {
                   {userRole === "admin"
                     ? t.nav.adminPortal
                     : t.nav.vendorDashboard}
+                </Link>
+                <Link
+                  href={userRole === "admin" ? "/login" : "/admin/login"}
+                  className="rounded-md border border-[#8C4A27]/40 bg-[#FBF4EF] px-3 py-2 text-xs font-semibold whitespace-nowrap text-[#703619] transition-colors hover:bg-[#f4e5dc]"
+                >
+                  {userRole === "admin" ? t.nav.vendorLogin : t.nav.adminLogin}
                 </Link>
                 <button
                   type="button"
@@ -181,6 +198,16 @@ function NavbarContent({ pathname }: { pathname: string }) {
                   className="rounded-md bg-[#16422F] px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#0F3022]"
                 >
                   {t.nav.vendorRegister}
+                </Link>
+                <Link
+                  href="/admin/login"
+                  aria-current={pathname === "/admin/login" ? "page" : undefined}
+                  className={`rounded-md border px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${pathname === "/admin/login"
+                    ? "border-[#8C4A27] bg-[#8C4A27] text-white"
+                    : "border-[#8C4A27]/40 bg-[#FBF4EF] text-[#703619] hover:bg-[#f4e5dc]"
+                    }`}
+                >
+                  {t.nav.adminLogin}
                 </Link>
               </>
             )}
@@ -267,6 +294,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
                   {userRole === "admin"
                     ? t.nav.adminPortal
                     : t.nav.vendorDashboard}
+                </Link>
+                <Link
+                  href={userRole === "admin" ? "/login" : "/admin/login"}
+                  onClick={closeDrawer}
+                  className="block w-full rounded-md border border-[#8C4A27]/40 bg-[#FBF4EF] px-4 py-2 text-center text-xs font-semibold text-[#703619] hover:bg-[#f4e5dc]"
+                >
+                  {userRole === "admin" ? t.nav.vendorLogin : t.nav.adminLogin}
                 </Link>
                 <button
                   type="button"

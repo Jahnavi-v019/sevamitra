@@ -1,7 +1,11 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { AdminAccessDeniedView } from "@/components/admin/AdminAccessDeniedView";
 import { AdminDashboardView } from "@/components/admin/AdminDashboardView";
-import { fetchAdminVendorsData } from "@/lib/supabase/adminData";
+import {
+  fetchAdminUsersData,
+  fetchAdminVendorsData,
+} from "@/lib/supabase/adminData";
 import { getActiveCategories } from "@/lib/supabase/categories";
 import { requireAdmin } from "@/lib/supabase/requireAdmin";
 
@@ -12,12 +16,14 @@ async function AdminDashboardLoader() {
     if (guard.status === 401) {
       redirect("/admin/login");
     }
-    // Authenticated non-admin (e.g., vendor) must never access /admin
-    redirect("/vendor/dashboard");
+    // Authenticated non-admin (vendor or normal user) gets explicit Access Denied
+    // without touching their existing session cookie.
+    return <AdminAccessDeniedView />;
   }
 
-  const [vendorData, categories] = await Promise.all([
+  const [vendorData, userData, categories] = await Promise.all([
     fetchAdminVendorsData(guard.supabase),
+    fetchAdminUsersData(guard.supabase),
     getActiveCategories(),
   ]);
 
@@ -25,6 +31,7 @@ async function AdminDashboardLoader() {
     <AdminDashboardView
       adminUser={guard.adminUser}
       initialVendors={vendorData.vendors}
+      initialUsers={userData.users}
       categories={categories}
       initialMigrationRequired={vendorData.migrationRequired}
     />

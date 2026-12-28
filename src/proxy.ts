@@ -66,38 +66,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Never bounce a recovery session away from /reset-password or /login;
-  // only redirect normal authenticated users away from login/register routes.
-  if (
-    (pathname === "/login" ||
-      pathname === "/register" ||
-      pathname === "/admin/login") &&
-    user
-  ) {
+  // Keep /login, /register, and /admin/login directly reachable so users can
+  // switch between portals without being forced to log out first.
+  if (pathname === "/reset-password" && user) {
     const {
       data: { session },
     } = await supabase.auth.getSession();
     if (!isRecoveryAccessToken(session?.access_token)) {
-      const { data: userRow } = await supabase
-        .from("users")
-        .select("role, is_active")
-        .eq("id", user.id)
-        .maybeSingle();
-
-      if (pathname === "/admin/login") {
-        if (userRow?.role === "admin" && userRow?.is_active) {
-          const adminUrl = request.nextUrl.clone();
-          adminUrl.pathname = "/admin";
-          adminUrl.search = "";
-          return NextResponse.redirect(adminUrl);
-        }
-      } else {
-        const targetUrl = request.nextUrl.clone();
-        targetUrl.pathname =
-          userRow?.role === "admin" ? "/admin" : "/vendor/dashboard";
-        targetUrl.search = "";
-        return NextResponse.redirect(targetUrl);
-      }
+      return response;
     }
   }
 

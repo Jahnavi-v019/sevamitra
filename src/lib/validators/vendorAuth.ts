@@ -1,3 +1,6 @@
+import type { VendorAvailabilityStatus, VendorType } from "@/types/database";
+import { isValidGoogleMapsUrl } from "@/lib/search/serviceSearch";
+
 export type ValidationErrorKey =
   | "requiredField"
   | "invalidName"
@@ -7,9 +10,11 @@ export type ValidationErrorKey =
   | "selectCategory"
   | "passwordTooShort"
   | "passwordsDoNotMatch"
-  | "descriptionTooLong";
+  | "descriptionTooLong"
+  | "invalidMapsUrl";
 
 export interface VendorRegisterInput {
+  vendorType?: VendorType;
   fullName: string;
   businessName: string;
   phone: string;
@@ -22,6 +27,7 @@ export interface VendorRegisterInput {
 }
 
 export interface VendorProfileUpdateInput {
+  vendorType?: VendorType;
   ownerName: string;
   businessName: string;
   phone: string;
@@ -30,8 +36,14 @@ export interface VendorProfileUpdateInput {
   address: string;
   city: string;
   categoryId: string;
+  extraCategoryIds?: string[];
   workingHours: string;
-  availabilityStatus: "available" | "busy" | "offline";
+  availabilityStatus: VendorAvailabilityStatus;
+  googleMapsUrl?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  shopPhotos?: string[];
+  verificationProofPath?: string | null;
   bioEn: string;
   bioKn: string;
 }
@@ -156,6 +168,10 @@ export function validateVendorProfileUpdate(
 
   if (input.bioKn.trim().length > 600) {
     errors.bioKn = "descriptionTooLong";
+  }
+
+  if (input.googleMapsUrl && !isValidGoogleMapsUrl(input.googleMapsUrl)) {
+    errors.googleMapsUrl = "invalidMapsUrl";
   }
 
   return errors;

@@ -2,15 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, ShieldCheck, X } from "lucide-react";
+import { ExternalLink, MapPin, Search, ShieldCheck, Trash2, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
 import type {
+  AdminManagedUserItem,
   AdminVendorCounts,
   AdminVendorListItem,
 } from "@/lib/supabase/adminData";
 import type { CategoryOption } from "@/lib/supabase/categories";
 import { createClient } from "@/lib/supabase/client";
-import type { VendorVerificationStatus } from "@/types/database";
+import { resolveVendorPhotoUrl } from "@/lib/utils/storageUrl";
+import type { VendorType, VendorVerificationStatus } from "@/types/database";
+import { AdminCategoriesManager } from "./AdminCategoriesManager";
+import { AdminUsersManager } from "./AdminUsersManager";
 
 type FilterTab = "all" | VendorVerificationStatus;
 
@@ -21,6 +25,7 @@ interface AdminDashboardViewProps {
     full_name: string;
   };
   initialVendors: AdminVendorListItem[];
+  initialUsers: AdminManagedUserItem[];
   categories: CategoryOption[];
   initialMigrationRequired: boolean;
 }
@@ -40,12 +45,16 @@ function formatShortDate(iso: string, locale: "en" | "kn"): string {
 export function AdminDashboardView({
   adminUser,
   initialVendors,
+  initialUsers,
   categories,
   initialMigrationRequired,
 }: AdminDashboardViewProps) {
   const router = useRouter();
   const { locale, t } = useTranslation();
 
+  const [workspaceTab, setWorkspaceTab] = useState<
+    "vendors" | "users" | "categories"
+  >("vendors");
   const [vendors, setVendors] = useState<AdminVendorListItem[]>(initialVendors);
   const [migrationRequired, setMigrationRequired] = useState(
     initialMigrationRequired
@@ -53,14 +62,19 @@ export function AdminDashboardView({
   const [activeTab, setActiveTab] = useState<FilterTab>("pending");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState<"all" | VendorType>("all");
 
   const [selectedVendorId, setSelectedVendorId] = useState<string | null>(null);
   const [adminNote, setAdminNote] = useState("");
   const [rejectionReason, setRejectionReason] = useState("");
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+  const [globalStatusMessage, setGlobalStatusMessage] = useState<string | null>(
+    null
+  );
   const [submittingDecision, setSubmittingDecision] = useState<
-    "approved" | "rejected" | null
+    "approved" | "rejected" | "deleted" | null
   >(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -85,6 +99,9 @@ export function AdminDashboardView({
       if (activeTab !== "all" && v.verification_status !== activeTab) {
         return false;
       }
+      if (typeFilter !== "all" && v.vendor_type !== typeFilter) {
+        return false;
+      }
       if (categoryFilter && v.category_id !== categoryFilter) {
         return false;
       }
@@ -97,7 +114,7 @@ export function AdminDashboardView({
         v.user_email.toLowerCase().includes(q)
       );
     });
-  }, [vendors, activeTab, categoryFilter, searchQuery]);
+  }, [vendors, activeTab, typeFilter, categoryFilter, searchQuery]);
 
   const selectedVendor = useMemo(
     () => vendors.find((v) => v.id === selectedVendorId) ?? null,
@@ -116,6 +133,7 @@ export function AdminDashboardView({
     setSelectedVendorId(vendor.id);
     setAdminNote(vendor.admin_note ?? "");
     setRejectionReason(vendor.rejection_reason ?? "");
+    setConfirmDeleteOpen(false);
     setActionError(null);
     setActionSuccess(null);
     const dialog = dialogRef.current;
@@ -129,7 +147,50 @@ export function AdminDashboardView({
     if (dialog && dialog.open) {
       dialog.close();
     }
+    setConfirmDeleteOpen(false);
     setSelectedVendorId(null);
+  };
+
+  const handleDeleteVendor = async () => {
+    if (!selectedVendor) return;
+    setActionError(null);
+    setActionSuccess(null);
+    setSubmittingDecision("deleted");
+
+    try {
+      const response = await fetch(`/api/admin/vendors/${selectedVendor.id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          note: adminNote.trim() || rejectionReason.trim(),
+        }),
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        if (payload?.errorCode === "unauthorized") {
+          router.push("/admin/login");
+          return;
+        }
+        setActionError(t.errors.generic);
+        return;
+      }
+
+      if (payload?.migrationRequired) {
+        setMigrationRequired(true);
+      }
+
+      const removedId = selectedVendor.id;
+      setVendors((prev) => prev.filter((item) => item.id !== removedId));
+      setGlobalStatusMessage(t.admin.modal.deletedSuccess);
+      closeVendorModal();
+      router.refresh();
+    } catch {
+      setActionError(t.errors.generic);
+    } finally {
+      setSubmittingDecision(null);
+    }
   };
 
   const handleDecision = async (decision: "approved" | "rejected") => {
@@ -236,7 +297,9 @@ export function AdminDashboardView({
           ? t.admin.table.emptyRejected
           : t.admin.table.emptyAll;
 
-  const hasFilters = Boolean(searchQuery.trim() || categoryFilter);
+  const hasFilters = Boolean(
+    searchQuery.trim() || categoryFilter || typeFilter !== "all"
+  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
@@ -278,9 +341,56 @@ export function AdminDashboardView({
           role="status"
           className="mt-5 rounded-md border border-[#8C4A27]/40 bg-[#F6ECE6] px-4 py-3 text-xs font-medium text-[#1A1D1B]"
         >
-          {t.admin.migrationWarning}
+          {t.errors.migrationRequired}
         </div>
       )}
+
+      {globalStatusMessage && (
+        <div
+          role="status"
+          className="mt-5 rounded-md border border-[#16422F]/30 bg-[#E8F0EC] px-4 py-3 text-sm font-semibold text-[#16422F]"
+        >
+          {globalStatusMessage}
+        </div>
+      )}
+
+      {/* Workspace Tabs */}
+      <nav
+        aria-label={t.admin.title}
+        className="mt-6 flex flex-wrap gap-2 border-b border-[#DED8CC]"
+      >
+        {(["vendors", "users", "categories"] as const).map((tabKey) => {
+          const isCurrent = workspaceTab === tabKey;
+          return (
+            <button
+              key={tabKey}
+              type="button"
+              onClick={() => setWorkspaceTab(tabKey)}
+              className={`border-b-2 px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
+                isCurrent
+                  ? "border-[#16422F] text-[#16422F]"
+                  : "border-transparent text-[#4F544E] hover:text-[#1A1D1B]"
+              }`}
+            >
+              {t.admin.workspaceTabs[tabKey]}
+            </button>
+          );
+        })}
+      </nav>
+
+      {workspaceTab === "users" && (
+        <AdminUsersManager
+          currentAdminId={adminUser.id}
+          initialUsers={initialUsers}
+        />
+      )}
+
+      {workspaceTab === "categories" && (
+        <AdminCategoriesManager initialCategories={categories} />
+      )}
+
+      {workspaceTab === "vendors" && (
+      <>
 
       {/* Real Summary Ledger */}
       <section
@@ -366,7 +476,7 @@ export function AdminDashboardView({
         </div>
 
         <div className="grid grid-cols-1 gap-3 rounded-md border border-[#DED8CC] bg-white p-4 sm:grid-cols-12 sm:items-end">
-          <div className="sm:col-span-6">
+          <div className="sm:col-span-4">
             <label
               htmlFor="admin-vendor-search"
               className="block text-xs font-bold uppercase tracking-wide text-[#4F544E]"
@@ -389,7 +499,28 @@ export function AdminDashboardView({
             </div>
           </div>
 
-          <div className="sm:col-span-4">
+          <div className="sm:col-span-3">
+            <label
+              htmlFor="admin-type-filter"
+              className="block text-xs font-bold uppercase tracking-wide text-[#4F544E]"
+            >
+              {t.admin.filters.typeLabel}
+            </label>
+            <select
+              id="admin-type-filter"
+              value={typeFilter}
+              onChange={(e) =>
+                setTypeFilter(e.target.value as "all" | VendorType)
+              }
+              className="mt-1.5 block w-full rounded-md border border-[#CFC8B8] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1A1D1B]"
+            >
+              <option value="all">{t.admin.filters.allTypes}</option>
+              <option value="street_vendor">{t.common.vendorTypes.street_vendor}</option>
+              <option value="service_provider">{t.common.vendorTypes.service_provider}</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-3">
             <label
               htmlFor="admin-category-filter"
               className="block text-xs font-bold uppercase tracking-wide text-[#4F544E]"
@@ -417,6 +548,7 @@ export function AdminDashboardView({
               onClick={() => {
                 setSearchQuery("");
                 setCategoryFilter("");
+                setTypeFilter("all");
               }}
               disabled={!hasFilters}
               className="w-full rounded-md border border-[#DED8CC] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#1A1D1B] hover:bg-[#F2EFE8] disabled:opacity-50 cursor-pointer"
@@ -467,7 +599,16 @@ export function AdminDashboardView({
                         </div>
                       </td>
                       <td className="px-4 py-3.5 font-medium text-[#1A1D1B]">
-                        {getCategoryLabel(vendor)}
+                        <div>{getCategoryLabel(vendor)}</div>
+                        <span
+                          className={`mt-1 inline-block rounded-sm px-2 py-0.5 text-[10px] font-bold ${
+                            vendor.vendor_type === "street_vendor"
+                              ? "bg-[#E8F0EC] text-[#16422F]"
+                              : "bg-[#FBF4EF] text-[#8C4A27]"
+                          }`}
+                        >
+                          {t.common.vendorTypes[vendor.vendor_type]}
+                        </span>
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="text-[#1A1D1B]">{vendor.locality}</div>
@@ -657,7 +798,85 @@ export function AdminDashboardView({
                       {selectedVendor.working_hours || "—"}
                     </dd>
                   </div>
+                  {selectedVendor.google_maps_url && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-[#4F544E]">
+                        {t.admin.modal.mapsLinkLabel}
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={selectedVendor.google_maps_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#16422F] hover:underline"
+                        >
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{selectedVendor.google_maps_url}</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
+              </div>
+
+              {/* Shop Photographs & Uploaded Verification Proof */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-md border border-[#DED8CC] bg-white p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wide text-[#16422F]">
+                    {t.admin.modal.shopPhotosHeading}
+                  </h3>
+                  {selectedVendor.shop_photos.length === 0 ? (
+                    <p className="mt-2 text-xs text-[#4F544E]">
+                      {t.admin.modal.noShopPhotos}
+                    </p>
+                  ) : (
+                    <div className="mt-2.5 grid grid-cols-2 gap-2">
+                      {selectedVendor.shop_photos.map((path, idx) => {
+                        const url = resolveVendorPhotoUrl(path);
+                        return url ? (
+                          <a
+                            key={path + idx}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="overflow-hidden rounded border border-[#DED8CC]"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={url}
+                              alt={`${selectedVendor.business_name} ${idx + 1}`}
+                              className="h-20 w-full object-cover"
+                            />
+                          </a>
+                        ) : null;
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="rounded-md border border-[#DED8CC] bg-white p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wide text-[#16422F]">
+                    {t.admin.modal.verificationDocHeading}
+                  </h3>
+                  {selectedVendor.verification_proof_signed_url ? (
+                    <div className="mt-3">
+                      <a
+                        href={selectedVendor.verification_proof_signed_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded border border-[#16422F] bg-[#E8F0EC] px-3 py-1.5 text-xs font-bold text-[#16422F] hover:bg-[#d8e7df]"
+                      >
+                        <span>{t.admin.modal.openVerificationDoc}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-xs text-[#4F544E]">
+                      {t.admin.modal.noVerificationDoc}
+                    </p>
+                  )}
+                </div>
               </div>
 
               {/* Descriptions */}
@@ -685,7 +904,7 @@ export function AdminDashboardView({
                 </div>
               </div>
 
-              {/* Services */}
+              {/* Services & Products */}
               <div className="rounded-md border border-[#DED8CC] bg-white p-4">
                 <h3 className="text-xs font-bold uppercase tracking-wide text-[#16422F]">
                   {t.admin.modal.servicesHeading}
@@ -709,6 +928,33 @@ export function AdminDashboardView({
                         <span className="font-mono text-xs text-[#4F544E]">
                           ₹{svc.price_min}
                           {svc.price_max ? `–₹${svc.price_max}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <h4 className="mt-4 border-t border-[#DED8CC] pt-3 text-xs font-bold uppercase tracking-wide text-[#16422F]">
+                  {t.admin.modal.productsHeading}
+                </h4>
+                {selectedVendor.products.length === 0 ? (
+                  <p className="mt-2 text-xs text-[#4F544E]">
+                    {t.admin.modal.noProducts}
+                  </p>
+                ) : (
+                  <ul className="mt-2 divide-y divide-[#DED8CC] text-sm">
+                    {selectedVendor.products.map((prod) => (
+                      <li
+                        key={prod.id}
+                        className="flex items-center justify-between gap-4 py-2"
+                      >
+                        <span className="font-medium text-[#1A1D1B]">
+                          {locale === "kn" && prod.title_kn
+                            ? prod.title_kn
+                            : prod.title_en}
+                        </span>
+                        <span className="font-mono text-xs text-[#4F544E]">
+                          ₹{prod.price}
                         </span>
                       </li>
                     ))}
@@ -803,11 +1049,57 @@ export function AdminDashboardView({
                       : t.admin.modal.rejectButton}
                   </button>
                 </div>
+
+                {/* Delete Vendor Section */}
+                <div className="mt-5 border-t border-[#DED8CC] pt-4">
+                  {confirmDeleteOpen ? (
+                    <div className="rounded-md border border-[#991B1B]/40 bg-[#FEF2F2] p-3.5">
+                      <p className="text-xs font-semibold text-[#991B1B]">
+                        {t.admin.modal.confirmDeletePrompt}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={submittingDecision !== null}
+                          onClick={handleDeleteVendor}
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[#991B1B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#7F1D1D] disabled:opacity-60 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {submittingDecision === "deleted"
+                              ? t.admin.modal.deletingButton
+                              : t.admin.modal.confirmDeleteButton}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={submittingDecision !== null}
+                          onClick={() => setConfirmDeleteOpen(false)}
+                          className="rounded-md border border-[#CFC8B8] bg-white px-3 py-2 text-xs font-semibold text-[#1A1D1B] cursor-pointer"
+                        >
+                          {t.common.cancel}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={submittingDecision !== null}
+                      onClick={() => setConfirmDeleteOpen(true)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#991B1B] hover:underline cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t.admin.modal.deleteButton}</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         )}
       </dialog>
+      </>
+      )}
     </div>
   );
 }

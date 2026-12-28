@@ -407,10 +407,12 @@ const INTENT_RULES: IntentRule[] = [
   {
     intentId: "customer_find",
     phrases: [
+      "find local services",
       "find vendors",
       "vendor directory",
       "find a worker",
       "nearby service",
+      "ಸ್ಥಳೀಯ ಸೇವೆಗಳನ್ನು ಹುಡುಕಿ",
       "ಸೇವಾದಾರರನ್ನು ಹುಡುಕಿ",
       "ಸ್ಥಳೀಯ ಸೇವೆ",
     ],

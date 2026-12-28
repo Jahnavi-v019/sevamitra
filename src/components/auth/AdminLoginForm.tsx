@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
-import { createClient } from "@/lib/supabase/client";
 import { isValidEmail } from "@/lib/validators/vendorAuth";
 
 export function AdminLoginForm() {
@@ -47,58 +46,42 @@ export function AdminLoginForm() {
 
     setIsSubmitting(true);
     try {
-      const supabase = createClient();
-      const { data: authData, error } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
       });
 
-      if (error) {
-        const msg = error.message.toLowerCase();
-        if (msg.includes("email not confirmed")) {
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        errorCode?: string;
+      } | null;
+
+      if (!response.ok || !payload?.ok) {
+        const code = payload?.errorCode;
+        if (code === "emailNotConfirmed") {
           setServerError(t.errors.emailNotConfirmed);
-        } else if (msg.includes("invalid login credentials")) {
+        } else if (code === "invalidCredentials") {
           setServerError(t.errors.invalidCredentials);
-        } else if (msg.includes("banned")) {
-          setServerError(t.errors.accountDisabled);
-        } else if (msg.includes("rate limit") || error.status === 429) {
+        } else if (code === "inactive") {
+          setServerError(al.inactiveError);
+        } else if (code === "rateLimited") {
           setServerError(t.errors.rateLimited);
+        } else if (code === "vendorDenied") {
+          setIsVendorDenied(true);
+          setServerError(al.vendorDeniedError);
+        } else if (code === "notAdmin") {
+          setServerError(al.notAdminError);
         } else {
-          setServerError(`${t.errors.generic} (${error.message})`);
+          setServerError(t.errors.generic);
         }
         return;
       }
 
-      if (!authData.user) {
-        setServerError(al.notAdminError);
-        return;
-      }
-
-      const { data: profile, error: profileError } = await supabase
-        .from("users")
-        .select("role, is_active")
-        .eq("id", authData.user.id)
-        .maybeSingle();
-
-      if (profileError || !profile) {
-        await supabase.auth.signOut();
-        setServerError(al.notAdminError);
-        return;
-      }
-
-      if (!profile.is_active) {
-        await supabase.auth.signOut();
-        setServerError(al.inactiveError);
-        return;
-      }
-
-      if (profile.role !== "admin") {
-        await supabase.auth.signOut();
-        setIsVendorDenied(true);
-        setServerError(al.vendorDeniedError);
-        return;
-      }
-
+      window.dispatchEvent(new Event("sevamitra-auth-change"));
       router.push("/admin");
       router.refresh();
     } catch {

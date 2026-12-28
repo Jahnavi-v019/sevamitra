@@ -2,10 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { FileText, ImagePlus, RefreshCw, Upload, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
 import type { CategoryOption } from "@/lib/supabase/categories";
 import { createClient } from "@/lib/supabase/client";
+import {
+  inferMimeType,
+  uploadVendorImage,
+  uploadVerificationProof,
+} from "@/lib/supabase/storageUpload";
+import { savePendingOnboardingFiles } from "@/lib/utils/pendingOnboardingUploads";
 import {
   generateQrSlug,
   normalizeIndianPhone,
@@ -18,11 +25,36 @@ interface VendorRegisterFormProps {
   categories: CategoryOption[];
 }
 
+type SelectedPhotoItem = {
+  id: string;
+  file: File;
+  previewUrl: string;
+};
+
+type SelectedProofItem = {
+  file: File;
+  previewUrl: string | null;
+};
+
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
+const ALLOWED_PROOF_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "application/pdf",
+]);
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+const MAX_PROOF_BYTES = 3 * 1024 * 1024;
+
 export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
   const router = useRouter();
   const { locale, t } = useTranslation();
 
   const [form, setForm] = useState<VendorRegisterInput>({
+    vendorType: "street_vendor",
     fullName: "",
     businessName: "",
     phone: "",
@@ -34,12 +66,30 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
     serviceDescription: "",
   });
 
+  const [shopPhotos, setShopPhotos] = useState<SelectedPhotoItem[]>([]);
+  const [proofDoc, setProofDoc] = useState<SelectedProofItem | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [proofError, setProofError] = useState<string | null>(null);
+  const [uploadProgressText, setUploadProgressText] = useState<string | null>(
+    null
+  );
+
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<keyof VendorRegisterInput, ValidationErrorKey>>
   >({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const previewUrlsRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    const urls = previewUrlsRef.current;
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls.clear();
+    };
+  }, []);
 
   const updateField = <K extends keyof VendorRegisterInput>(
     field: K,
@@ -52,13 +102,136 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
     if (serverError) setServerError(null);
   };
 
+  const handleAddShopPhotos = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (files.length === 0) return;
+
+    setUploadError(null);
+    const remaining = Math.max(0, 6 - shopPhotos.length);
+    const picked = files.slice(0, remaining);
+    const nextItems: SelectedPhotoItem[] = [];
+
+    for (const file of picked) {
+      const mime = inferMimeType(file, false);
+      if (!ALLOWED_IMAGE_TYPES.has(mime)) {
+        setUploadError(t.errors.invalidFileType);
+        continue;
+      }
+      if (file.size > MAX_PHOTO_BYTES) {
+        setUploadError(t.errors.uploadTooLarge);
+        continue;
+      }
+      const previewUrl = URL.createObjectURL(file);
+      previewUrlsRef.current.add(previewUrl);
+      nextItems.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        file,
+        previewUrl,
+      });
+    }
+
+    if (nextItems.length > 0) {
+      setShopPhotos((prev) => [...prev, ...nextItems]);
+    }
+  };
+
+  const handleReplaceShopPhoto = (
+    idx: number,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setUploadError(null);
+    const mime = inferMimeType(file, false);
+    if (!ALLOWED_IMAGE_TYPES.has(mime)) {
+      setUploadError(t.errors.invalidFileType);
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setUploadError(t.errors.uploadTooLarge);
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    previewUrlsRef.current.add(previewUrl);
+
+    setShopPhotos((prev) =>
+      prev.map((item, i) => {
+        if (i !== idx) return item;
+        URL.revokeObjectURL(item.previewUrl);
+        previewUrlsRef.current.delete(item.previewUrl);
+        return { id: `${Date.now()}-${idx}`, file, previewUrl };
+      })
+    );
+  };
+
+  const handleRemoveShopPhoto = (idx: number) => {
+    setShopPhotos((prev) => {
+      const target = prev[idx];
+      if (target) {
+        URL.revokeObjectURL(target.previewUrl);
+        previewUrlsRef.current.delete(target.previewUrl);
+      }
+      return prev.filter((_, i) => i !== idx);
+    });
+  };
+
+  const handleSelectProofDoc = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setProofError(null);
+    const mime = inferMimeType(file, true);
+    if (!ALLOWED_PROOF_TYPES.has(mime)) {
+      setProofError(t.errors.invalidFileType);
+      return;
+    }
+    if (file.size > MAX_PROOF_BYTES) {
+      setProofError(t.errors.uploadTooLarge);
+      return;
+    }
+
+    let previewUrl: string | null = null;
+    if (mime.startsWith("image/")) {
+      previewUrl = URL.createObjectURL(file);
+      previewUrlsRef.current.add(previewUrl);
+    }
+
+    if (proofDoc?.previewUrl) {
+      URL.revokeObjectURL(proofDoc.previewUrl);
+      previewUrlsRef.current.delete(proofDoc.previewUrl);
+    }
+
+    setProofDoc({ file, previewUrl });
+  };
+
+  const handleRemoveProofDoc = () => {
+    if (proofDoc?.previewUrl) {
+      URL.revokeObjectURL(proofDoc.previewUrl);
+      previewUrlsRef.current.delete(proofDoc.previewUrl);
+    }
+    setProofDoc(null);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setServerError(null);
     setSuccessMessage(null);
+    setUploadProgressText(null);
 
     const validationErrors = validateVendorRegistration(form);
-    if (Object.keys(validationErrors).length > 0) {
+    let hasProofMissing = false;
+
+    if (!proofDoc) {
+      setProofError(t.auth.fields.verificationDocRequired);
+      hasProofMissing = true;
+    }
+
+    if (Object.keys(validationErrors).length > 0 || hasProofMissing) {
       setFieldErrors(validationErrors);
       return;
     }
@@ -82,6 +255,7 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
           data: {
             full_name: cleanFullName,
             business_name: cleanBusinessName,
+            vendor_type: form.vendorType ?? "street_vendor",
             phone: normalizedPhone,
             locality: cleanLocality,
             category_id: form.categoryId,
@@ -93,7 +267,10 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
 
       if (error) {
         const msg = error.message.toLowerCase();
-        if (msg.includes("already registered") || msg.includes("already exists")) {
+        if (
+          msg.includes("already registered") ||
+          msg.includes("already exists")
+        ) {
           setServerError(t.errors.emailAlreadyRegistered);
         } else if (msg.includes("rate limit") || error.status === 429) {
           setServerError(t.errors.rateLimited);
@@ -105,17 +282,88 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
         return;
       }
 
-      // If email confirmation is off, session is active immediately.
-      // Ensure vendor profile exists cleanly (fallback if DB trigger wasn't updated yet).
+      // Supabase obfuscates existing confirmed accounts with empty identities when
+      // email confirmation is on; surface a clear error instead of queuing files.
+      if (
+        !data.session &&
+        data.user &&
+        Array.isArray(data.user.identities) &&
+        data.user.identities.length === 0
+      ) {
+        setServerError(t.errors.emailAlreadyRegistered);
+        return;
+      }
+
+      // Mode A: Immediate active session (email confirmation disabled)
       if (data.session && data.user) {
+        const uploadedShopPaths: string[] = [];
+
+        if (shopPhotos.length > 0) {
+          for (let i = 0; i < shopPhotos.length; i += 1) {
+            setUploadProgressText(
+              `${t.auth.fields.uploadingPhotosProgress} (${i + 1}/${shopPhotos.length})`
+            );
+            const res = await uploadVendorImage({
+              userId: data.user.id,
+              folder: "shop",
+              file: shopPhotos[i].file,
+            });
+            if (!res.ok) {
+              setServerError(t.errors[res.errorKey]);
+              return;
+            }
+            uploadedShopPaths.push(res.path);
+          }
+        }
+
+        let uploadedProofPath: string | null = null;
+        if (proofDoc) {
+          setUploadProgressText(t.auth.fields.uploadingProofProgress);
+          const proofRes = await uploadVerificationProof({
+            userId: data.user.id,
+            file: proofDoc.file,
+          });
+          if (!proofRes.ok) {
+            setServerError(t.errors[proofRes.errorKey]);
+            return;
+          }
+          uploadedProofPath = proofRes.path;
+        }
+
         const { data: existingVendor } = await supabase
           .from("vendors")
           .select("id")
           .eq("user_id", data.user.id)
           .maybeSingle();
 
-        if (!existingVendor) {
-          await supabase.from("vendors").insert({
+        const coverPath = uploadedShopPaths[0] ?? null;
+
+        if (existingVendor) {
+          const updateFull = await supabase
+            .from("vendors")
+            .update({
+              photo_path: coverPath,
+              shop_photos: uploadedShopPaths,
+              verification_proof_path: uploadedProofPath,
+            })
+            .eq("user_id", data.user.id);
+
+          if (updateFull.error?.code === "42703") {
+            await supabase
+              .from("vendors")
+              .update({
+                photo_path: coverPath,
+                verification_proof_path: uploadedProofPath,
+              })
+              .eq("user_id", data.user.id);
+          }
+          // Persist vendor_type cleanly if migration has been run (ignore 42703)
+          await supabase
+            .from("vendors")
+            .update({ vendor_type: form.vendorType ?? "street_vendor" })
+            .eq("user_id", data.user.id);
+        } else {
+          const insertFull = await supabase.from("vendors").insert({
             user_id: data.user.id,
             category_id: form.categoryId,
             business_name: cleanBusinessName,
@@ -129,23 +377,59 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
             whatsapp_number: null,
             working_hours: "",
             availability_status: "available",
-            photo_path: null,
-            verification_proof_path: null,
+            photo_path: coverPath,
+            shop_photos: uploadedShopPaths,
+            verification_proof_path: uploadedProofPath,
             qr_slug: generateQrSlug(cleanBusinessName, data.user.id),
           });
+
+          if (insertFull.error?.code === "42703") {
+            await supabase.from("vendors").insert({
+              user_id: data.user.id,
+              category_id: form.categoryId,
+              business_name: cleanBusinessName,
+              owner_name: cleanFullName,
+              bio_en: locale === "en" ? cleanDesc : "",
+              bio_kn: locale === "kn" ? cleanDesc : "",
+              locality: cleanLocality,
+              address: "",
+              city: "Bengaluru",
+              phone: normalizedPhone,
+              whatsapp_number: null,
+              working_hours: "",
+              availability_status: "available",
+              photo_path: coverPath,
+              verification_proof_path: uploadedProofPath,
+              qr_slug: generateQrSlug(cleanBusinessName, data.user.id),
+            });
+          }
         }
 
+        setUploadProgressText(null);
         setSuccessMessage(t.auth.createdAndRedirecting);
         router.push("/vendor/dashboard");
         router.refresh();
         return;
       }
 
-      // Email confirmation required flow
+      // Mode B: Email confirmation required -> persist files securely in browser IndexedDB
+      // so they upload automatically under the vendor's authenticated RLS folder upon login.
+      if (data.user && (shopPhotos.length > 0 || proofDoc)) {
+        await savePendingOnboardingFiles({
+          userId: data.user.id,
+          shopPhotos: shopPhotos.map((p) => p.file),
+          proofFile: proofDoc?.file ?? null,
+          createdAt: Date.now(),
+        });
+        setSuccessMessage(t.auth.fields.confirmEmailWithPendingUploads);
+        return;
+      }
+
       setSuccessMessage(t.auth.confirmEmailSuccess);
     } catch {
       setServerError(t.errors.generic);
     } finally {
+      setUploadProgressText(null);
       setIsSubmitting(false);
     }
   };
@@ -178,6 +462,15 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
           </div>
         )}
 
+        {uploadProgressText && (
+          <div
+            role="status"
+            className="mb-5 rounded-md border border-[#16422F]/30 bg-[#F2EFE8] px-4 py-3 text-sm font-semibold text-[#16422F]"
+          >
+            {uploadProgressText}
+          </div>
+        )}
+
         {successMessage && (
           <div
             role="status"
@@ -188,6 +481,39 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
         )}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {/* Profile Type: Street Vendor (Primary) vs Local Service Provider (Additional) */}
+          <div className="sm:col-span-2">
+            <span className="block text-sm font-semibold text-[#1A1D1B]">
+              {t.auth.fields.vendorTypeLabel}{" "}
+              <span className="text-[#8C4A27]">*</span>
+            </span>
+            <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {(["street_vendor", "service_provider"] as const).map((typeKey) => {
+                const isSelected = (form.vendorType ?? "street_vendor") === typeKey;
+                return (
+                  <button
+                    key={typeKey}
+                    type="button"
+                    onClick={() => updateField("vendorType", typeKey)}
+                    aria-pressed={isSelected}
+                    className={`rounded-md border p-3.5 text-left transition-colors cursor-pointer ${
+                      isSelected
+                        ? "border-[#16422F] bg-[#E8F0EC]"
+                        : "border-[#CFC8B8] bg-[#FAF8F4] hover:border-[#16422F]"
+                    }`}
+                  >
+                    <p className="text-sm font-bold text-[#16422F]">
+                      {t.common.vendorTypes[typeKey]}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4F544E]">
+                      {t.auth.fields.vendorTypeHints[typeKey]}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Vendor Name */}
           <div className="sm:col-span-2">
             <label
@@ -303,11 +629,19 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
               className="mt-1.5 block w-full rounded-md border border-[#CFC8B8] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1A1D1B]"
             >
               <option value="">{t.auth.fields.selectCategoryPlaceholder}</option>
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {locale === "kn" ? cat.name_kn : cat.name_en}
-                </option>
-              ))}
+              {[...categories]
+                .sort((a, b) => {
+                  const target = form.vendorType ?? "street_vendor";
+                  const aMatch = a.category_group === target ? 0 : 1;
+                  const bMatch = b.category_group === target ? 0 : 1;
+                  return aMatch - bMatch || a.sort_order - b.sort_order;
+                })
+                .map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {locale === "kn" ? cat.name_kn : cat.name_en} (
+                    {t.common.vendorTypes[cat.category_group]})
+                  </option>
+                ))}
             </select>
             {fieldErrors.categoryId && (
               <p className="mt-1 text-xs font-medium text-[#991B1B]">
@@ -415,6 +749,155 @@ export function VendorRegisterForm({ categories }: VendorRegisterFormProps) {
               <p className="mt-1 text-xs font-medium text-[#991B1B]">
                 {t.errors[fieldErrors.serviceDescription]}
               </p>
+            )}
+          </div>
+
+          {/* Shop Photographs Upload (Multiple with Previews, Replace & Remove) */}
+          <div className="sm:col-span-2 rounded-md border border-[#DED8CC] bg-[#FAF8F4] p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span className="block text-sm font-semibold text-[#1A1D1B]">
+                  {t.auth.fields.shopPhotosLabel}
+                </span>
+                <p className="mt-1 text-xs text-[#4F544E]">
+                  {t.auth.fields.shopPhotosHint}
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2 rounded-md border border-[#16422F] bg-[#E8F0EC] px-3.5 py-2 text-xs font-bold text-[#16422F] hover:bg-[#d8e7df] cursor-pointer">
+                <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                <span>{t.auth.fields.selectShopPhotos}</span>
+                <input
+                  type="file"
+                  multiple
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleAddShopPhotos}
+                  disabled={shopPhotos.length >= 6 || isSubmitting}
+                  className="sr-only"
+                />
+              </label>
+            </div>
+
+            {uploadError && (
+              <p className="mt-2 text-xs font-medium text-[#991B1B]">
+                {uploadError}
+              </p>
+            )}
+
+            {shopPhotos.length > 0 && (
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {shopPhotos.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="overflow-hidden rounded-md border border-[#DED8CC] bg-white"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.previewUrl}
+                      alt={`Shop preview ${idx + 1}`}
+                      className="h-28 w-full object-cover"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-1 border-t border-[#DED8CC] px-2 py-1.5 text-[11px]">
+                      {idx === 0 && (
+                        <span className="font-bold text-[#16422F]">
+                          {t.auth.fields.coverPhotoBadge}
+                        </span>
+                      )}
+                      <div className="ml-auto flex items-center gap-2">
+                        <label className="inline-flex items-center gap-0.5 font-semibold text-[#16422F] hover:underline cursor-pointer">
+                          <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                          <span>{t.auth.fields.replacePhoto}</span>
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            onChange={(ev) => handleReplaceShopPhoto(idx, ev)}
+                            className="sr-only"
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveShopPhoto(idx)}
+                          className="inline-flex items-center gap-0.5 font-semibold text-[#991B1B] hover:underline cursor-pointer"
+                        >
+                          <X className="h-3 w-3" aria-hidden="true" />
+                          <span>{t.auth.fields.removePhoto}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Required Verification Document Upload (Private Admin-Only Bucket) */}
+          <div className="sm:col-span-2 rounded-md border border-[#DED8CC] bg-[#FAF8F4] p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="max-w-md">
+                <span className="block text-sm font-semibold text-[#1A1D1B]">
+                  {t.auth.fields.verificationDocLabel}{" "}
+                  <span className="text-[#8C4A27]">*</span>
+                </span>
+                <p className="mt-1 text-xs leading-relaxed text-[#4F544E]">
+                  {t.auth.fields.verificationDocHint}
+                </p>
+              </div>
+              <label className="inline-flex shrink-0 items-center gap-2 rounded-md border border-[#8C4A27] bg-[#FBF4EF] px-3.5 py-2 text-xs font-bold text-[#703619] hover:bg-[#f4e5dc] cursor-pointer">
+                <Upload className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {proofDoc
+                    ? t.auth.fields.replaceVerificationDoc
+                    : t.auth.fields.selectVerificationDoc}
+                </span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,application/pdf"
+                  onChange={handleSelectProofDoc}
+                  disabled={isSubmitting}
+                  className="sr-only"
+                />
+              </label>
+            </div>
+
+            {proofError && (
+              <p className="mt-2 text-xs font-medium text-[#991B1B]">
+                {proofError}
+              </p>
+            )}
+
+            {proofDoc && (
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-md border border-[#DED8CC] bg-white p-2.5">
+                <div className="flex min-w-0 items-center gap-3">
+                  {proofDoc.previewUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={proofDoc.previewUrl}
+                      alt={proofDoc.file.name}
+                      className="h-14 w-14 shrink-0 rounded border border-[#DED8CC] object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-[#DED8CC] bg-[#F2EFE8] text-[#8C4A27]">
+                      <FileText className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold text-[#1A1D1B]">
+                      {proofDoc.file.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#4F544E]">
+                      {Math.round(proofDoc.file.size / 1024)} KB
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleRemoveProofDoc}
+                  className="inline-flex shrink-0 items-center gap-1 rounded border border-[#E4B8B8] px-2.5 py-1 text-xs font-semibold text-[#991B1B] hover:bg-[#FDF2F2] cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.auth.fields.removeVerificationDoc}</span>
+                </button>
+              </div>
             )}
           </div>
         </div>
